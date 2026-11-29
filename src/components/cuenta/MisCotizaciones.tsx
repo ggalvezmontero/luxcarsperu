@@ -55,7 +55,7 @@ export function MisCotizaciones({ client }: { client: PortalClient }) {
         {lista.map((q) => {
           const estado = estadoEfectivo(q.estado, q.vence_el, hoy);
           return (
-            <li key={q.id} className="rounded-[22px] border border-line bg-surface p-5">
+            <li key={q.id} className="rounded-2xl border border-line bg-surface p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-mono text-xs text-silver">{q.codigo}</p>

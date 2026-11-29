@@ -95,7 +95,7 @@ export function CuentaRecoveryForm({
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <div className="rounded-[22px] border border-line bg-surface p-6 sm:p-8">
+      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
         <h1 className="text-xl font-semibold text-ink">
           {pideContrasena ? "Define tu contraseña nueva" : "Recupera tu contraseña"}
         </h1>

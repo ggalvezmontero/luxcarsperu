@@ -20,7 +20,7 @@ const NAV_LINKS = [
 
 const WA_HREF = `https://wa.me/${LUXCARS_CONFIG.contact.whatsappNumber}`;
 
-export function Navbar() {
+export function Navbar({ tonoInicial = "oscuro" }: { tonoInicial?: "oscuro" | "claro" } = {}) {
   const pathname = usePathname();
   /* Se guarda la ruta en la que se abrió: al navegar, `open` se vuelve falso
      solo, sin efectos ni setState al cambiar el pathname. */
@@ -53,12 +53,21 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  /* Transparente sobre una portada con foto (`tonoInicial="oscuro"`, por
+     defecto): la barra lleva `on-dark` y el logo es blanco. Al hacer scroll o
+     abrir el menú pasa a blanco con logo negro. Las páginas que abren en fondo
+     liso pasan `tonoInicial="claro"` y arrancan ya en modo claro. */
+  const sobreFoto = tonoInicial === "oscuro" && !scrolled && !open;
+
   return (
     <>
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300",
-        scrolled || open ? "border-b border-white/[0.06] bg-void/85 backdrop-blur-xl" : "border-b border-transparent bg-transparent",
+        sobreFoto && "on-dark [&_a]:[text-shadow:0_1px_14px_rgba(0,0,0,0.45)] [&_a:not(:hover)]:!text-white",
+        /* Sobre foto: transparente. En páginas claras o al hacer scroll: blanco
+           con filete, como una barra de marca, no un velo. */
+        sobreFoto ? "border-b border-transparent bg-transparent" : "border-b border-line bg-void/95 backdrop-blur-xl",
       )}
     >
       <nav
@@ -71,22 +80,33 @@ export function Navbar() {
             alt=""
             width={1010}
             height={590}
-            priority
-            className="h-12 w-auto sm:h-14"
+            priority={tonoInicial === "oscuro"}
+            className={cn("h-11 w-auto sm:h-12", sobreFoto ? "block" : "hidden")}
+          />
+          <Image
+            src="/brand/logo-negro.svg"
+            alt=""
+            width={1010}
+            height={590}
+            priority={tonoInicial === "claro"}
+            className={cn("h-11 w-auto sm:h-12", sobreFoto ? "hidden" : "block")}
           />
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => (
+        {/* Barra ligera: solo texto, sin píldoras. La página actual se marca con
+            un filete fino debajo, no con un fondo. "Mi cuenta" va a la derecha,
+            junto a WhatsApp, para que el centro quede con las cinco secciones. */}
+        <ul className="hidden items-center gap-9 lg:flex">
+          {NAV_LINKS.filter((l) => l.href !== "/cuenta").map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={isCurrent(link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "relative py-2 text-sm font-medium tracking-[0.01em] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-ink after:transition-opacity",
                   isCurrent(link.href)
-                    ? "bg-surface-2 text-ink"
-                    : "text-ink-2 hover:bg-surface-2/70 hover:text-ink",
+                    ? "text-ink after:opacity-100"
+                    : "text-ink-2 after:opacity-0 hover:text-ink",
                 )}
               >
                 {link.label}
@@ -95,13 +115,30 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
-            <Button href={WA_HREF} variant="whatsapp" size="md" data-ga-cta="navbar_whatsapp">
-              <WhatsAppIcon size={18} />
-              WhatsApp
-            </Button>
-          </div>
+        <div className="flex items-center gap-5">
+          <Link
+            href="/cuenta"
+            aria-current={isCurrent("/cuenta") ? "page" : undefined}
+            className={cn(
+              "hidden items-center gap-2 text-sm font-medium transition-colors lg:inline-flex",
+              isCurrent("/cuenta") ? "text-ink" : "text-ink-2 hover:text-ink",
+            )}
+          >
+            <Icon name="key" size={15} />
+            Mi cuenta
+          </Link>
+          {/* WhatsApp como icono verde con texto, sin relleno: el único color de
+              la barra es el del canal, sin competir con el CTA de cada portada. */}
+          <a
+            href={WA_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-cta="navbar_whatsapp"
+            className="hidden h-10 items-center gap-2 rounded-full border border-line-strong/60 px-4 text-sm font-semibold text-ink transition-colors hover:border-ink sm:inline-flex"
+          >
+            <WhatsAppIcon size={18} className="text-whatsapp" />
+            WhatsApp
+          </a>
           <button
             type="button"
             onClick={() => setOpen(!open)}

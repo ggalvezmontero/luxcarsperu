@@ -116,10 +116,10 @@ export function StockExplorer({ stock }: { stock: StockVehicle[] }) {
   const demo = stock.some((v) => v.isDemo);
 
   return (
-    <section id="unidades" className="w-full bg-bg py-10 sm:py-14">
+    <section id="unidades" className="w-full bg-white pb-20 pt-12 lg:pb-28 lg:pt-16">
       <div className="container-lux">
         {/* Barra de filtros */}
-        <div className="panel-lux p-4 sm:p-5">
+        <div>
           <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <label className="relative block">
               <span className="sr-only">Buscar</span>
@@ -155,7 +155,7 @@ export function StockExplorer({ stock }: { stock: StockVehicle[] }) {
         </div>
 
         {/* Resultado + orden */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <p className="text-sm text-ink-2">
               <span className="font-semibold text-ink">{results.length}</span>{" "}
@@ -195,12 +195,12 @@ export function StockExplorer({ stock }: { stock: StockVehicle[] }) {
         </div>
 
         {results.length > 0 ? (
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((v, i) => <VehicleCard key={v.id} vehicle={v} priority={i < 3} />)}
             {results.length < 3 ? <BusquedaCard className={results.length === 1 ? "sm:col-span-1 lg:col-span-2" : ""} /> : null}
           </div>
         ) : (
-          <div className="mt-6 rounded-[22px] border border-dashed border-line-strong px-6 py-16 text-center">
+          <div className="mt-6 rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center">
             <Icon name="search" size={28} className="mx-auto text-ink-4" />
             <p className="mt-4 text-lg font-semibold text-ink">
               {stock.length ? "Nada coincide con esos filtros." : "Ahora mismo no hay unidades en piso."}

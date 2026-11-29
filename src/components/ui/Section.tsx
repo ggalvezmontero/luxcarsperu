@@ -5,8 +5,8 @@ type SectionProps = {
   id?: string;
   children: ReactNode;
   className?: string;
-  /** `void` = negro puro, `bg` = fondo base, `surface` = banda elevada. */
-  tone?: "void" | "bg" | "surface";
+  /** `void` = blanco, `bg` = gris base, `surface` = banda blanca con filetes, `dark` = banda oscura (ámbito `on-dark`). */
+  tone?: "void" | "bg" | "surface" | "dark";
   /** Sin contenedor: el hijo decide su ancho (portadas a sangre). */
   bleed?: boolean;
   /** Ritmo vertical. `tight` para bandas de apoyo. */
@@ -14,14 +14,20 @@ type SectionProps = {
   "aria-labelledby"?: string;
 };
 
+/* Tema claro: `void` es blanco con un brillo gris casi imperceptible; `bg` y
+   `surface` se distinguen por fondo y filete, sin sombras. */
+/* Ritmo de bandas: blanco (`void`) · gris (`bg`) · blanco con filetes
+   (`surface`) · negro con brillo (`dark`). Las secciones vecinas alternan de
+   tono; ese contraste es el que separa los bloques, no los bordes. */
 const TONES = {
-  void: "bg-void lux-glow-top",
+  void: "bg-white",
   bg: "bg-bg",
-  surface: "bg-surface border-y border-line",
+  surface: "bg-white border-y border-line",
+  dark: "on-dark bg-[#0a0a0b] lux-glow-top",
 };
 
 const PADDING = {
-  normal: "py-16 sm:py-20 lg:py-28",
+  normal: "py-20 lg:py-28",
   tight: "py-10 sm:py-12 lg:py-16",
   none: "",
 };
@@ -56,6 +62,12 @@ type SectionHeaderProps = {
   action?: ReactNode;
   className?: string;
   as?: "h1" | "h2" | "h3";
+  /**
+   * `display` (por defecto para h1): titular de portada. `section`: el tamaño
+   * de los H2 de sección, para páginas-herramienta (calculadora) donde el
+   * titular no debe empujar el contenido fuera de la primera pantalla.
+   */
+  size?: "display" | "section";
 };
 
 export function SectionHeader({
@@ -67,8 +79,10 @@ export function SectionHeader({
   action,
   className,
   as: Heading = "h2",
+  size = "display",
 }: SectionHeaderProps) {
   const centered = align === "center";
+  const grande = Heading === "h1" && size === "display";
   return (
     <div
       className={cn(
@@ -78,21 +92,20 @@ export function SectionHeader({
       )}
     >
       <div className={cn("max-w-2xl", centered && "mx-auto")}>
-        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+        {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
         <Heading
           id={id}
           className={cn(
-            "text-balance font-semibold tracking-tight text-ink",
-            eyebrow ? "mt-3" : "",
-            Heading === "h1"
-              ? "text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
-              : "text-3xl leading-[1.1] sm:text-4xl",
+            "display-serif text-ink",
+            grande
+              ? "text-5xl leading-[1.0] sm:text-6xl lg:text-[5rem]"
+              : "text-4xl leading-[1.04] sm:text-5xl lg:text-[3.5rem]",
           )}
         >
           {title}
         </Heading>
         {description ? (
-          <p className="mt-4 text-pretty text-base leading-relaxed text-ink-2 sm:text-lg">
+          <p className="mt-5 max-w-xl text-pretty text-[17px] leading-[1.65] text-ink-2">
             {description}
           </p>
         ) : null}

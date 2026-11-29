@@ -16,6 +16,7 @@
  */
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -185,14 +186,10 @@ function BrandMark() {
   return (
     <Link
       href="/portal"
-      className="flex items-baseline gap-2 rounded-lux px-1 py-1"
+      className="flex items-center rounded-lux px-1 py-1"
     >
-      <span className="text-sm font-semibold tracking-[0.3em] text-ink">
-        LUX
-      </span>
-      <span className="text-sm font-light tracking-[0.3em] text-silver">
-        CARS
-      </span>
+      {/* Siempre el logo real (SVG), nunca "LUX CARS" tipeado: pedido del dueño. */}
+      <Image src="/brand/logo-negro.svg" alt="Luxcars" width={1010} height={590} className="h-9 w-auto" />
     </Link>
   );
 }

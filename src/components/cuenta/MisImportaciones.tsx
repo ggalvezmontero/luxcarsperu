@@ -46,7 +46,7 @@ export function MisImportaciones({ client }: { client: PortalClient }) {
             .sort()[0] ?? e.fechaEstArribo ?? e.fechaEstEntrega;
           return (
             <li key={e.id}>
-              <Link href={`/cuenta/importaciones/${e.codigo}`} className="group block h-full rounded-[22px] border border-line bg-surface p-5 transition-colors hover:border-line-strong">
+              <Link href={`/cuenta/importaciones/${e.codigo}`} className="group block h-full rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-line-strong">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-mono text-xs text-silver">{e.codigo}</p>

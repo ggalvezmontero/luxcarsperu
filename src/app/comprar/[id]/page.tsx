@@ -11,11 +11,11 @@ import { BarraCompraMovil } from "@/components/comprar/BarraCompraMovil";
 import { GaleriaFicha, type FotoFicha } from "@/components/comprar/GaleriaFicha";
 import { Badge } from "@/components/ui/Badge";
 import { Icon, WhatsAppIcon, type IconName } from "@/components/ui/Icon";
-import { LOGO_MODE_CLASS, findBrandLogo } from "@/lib/brandLogos";
+import { LOGO_MODE_CLASS_CLARO, findBrandLogo } from "@/lib/brandLogos";
 import { LUXCARS_CONFIG } from "@/lib/config";
 import { OG_DEFAULTS, OG_IMAGE, twitterCard } from "@/lib/seo";
 import { CATEGORY_LABEL, STATUS_LABEL, getStock, getStockUnitForIsr, type StockVehicle } from "@/lib/stock";
-import { CONSIGNMENT_LABEL, isConsignment } from "@/lib/stockLabels";
+import { CONSIGNMENT_LABEL, isConsignment, nombreMarca } from "@/lib/stockLabels";
 import { breadcrumbSchema, vehicleSchema } from "@/lib/structuredData";
 import { formatCurrency, formatNumber } from "@/lib/utils";
 
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const title = `${v.title} · Stock en Lima`;
   const description =
     v.description ??
-    `${v.brand} ${v.model} ${v.year}, ${formatNumber(v.mileageKm)} km. ${isConsignment(v) ? "En consignación, disponible en Lima." : "Disponible en San Isidro, Lima."}`;
+    `${nombreMarca(v.brand)} ${v.model} ${v.year}, ${formatNumber(v.mileageKm)} km. ${isConsignment(v) ? "En consignación, disponible en Lima." : "Disponible en San Isidro, Lima."}`;
   // Open Graph y Twitter repiten el <title> completo (con la plantilla del
   // layout) y la misma descripción. La imagen es la foto principal del auto;
   // sin foto, la imagen genérica del sitio.
@@ -96,8 +96,8 @@ export default async function VehiculoPage({ params }: Params) {
   const wa = `https://wa.me/${LUXCARS_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
     [
       consigned
-        ? `Hola Luxcars, me interesa el ${v.brand} ${v.model} ${v.year} que tienen en consignación.`
-        : `Hola Luxcars, me interesa el ${v.brand} ${v.model} ${v.year} de su stock.`,
+        ? `Hola Luxcars, me interesa el ${nombreMarca(v.brand)} ${v.model} ${v.year} que tienen en consignación.`
+        : `Hola Luxcars, me interesa el ${nombreMarca(v.brand)} ${v.model} ${v.year} de su stock.`,
       `Referencia: ${(v.slug ?? v.id).toUpperCase()}`,
       "Quisiera coordinar una visita y conocer el precio final.",
     ].join("\n"),
@@ -124,7 +124,7 @@ export default async function VehiculoPage({ params }: Params) {
       : [vehicleSchema({ vehicle: v, path: ruta, images: photos.flatMap((p) => (p.url ? [p.url] : [])) })]),
     breadcrumbSchema([
       { nombre: "Stock", ruta: "/comprar" },
-      { nombre: `${v.brand} ${v.model}`, ruta },
+      { nombre: `${nombreMarca(v.brand)} ${v.model}`, ruta },
     ]),
   ];
 
@@ -133,13 +133,13 @@ export default async function VehiculoPage({ params }: Params) {
       {/* `<` escapado: la descripción viene del portal y un "</script>" en ella
           cerraría la etiqueta. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)] pb-24 lg:pb-0">
         <div className="container-lux py-6 sm:py-8">
           <nav aria-label="Migas de pan" className="flex items-center gap-2 text-sm text-ink-4">
             <Link href="/comprar" className="hover:text-ink">Stock</Link>
             <Icon name="chevronRight" size={14} />
-            <span className="text-ink-2">{v.brand} {v.model}</span>
+            <span className="text-ink-2">{nombreMarca(v.brand)} {v.model}</span>
           </nav>
 
           <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
@@ -150,16 +150,14 @@ export default async function VehiculoPage({ params }: Params) {
                   {/* Sobre la foto todas llevan fondo oscuro: el verde del estado
                       se perdía contra una foto clara (visto con el Bronco). */}
                   <Badge tone={STATUS_TONE[v.status]} dot onPhoto>{STATUS_LABEL[v.status]}</Badge>
-                  {consigned ? <Badge tone="silver" onPhoto>{CONSIGNMENT_LABEL}</Badge> : null}
-                  {v.isDemo ? <Badge tone="warn" onPhoto>Demostración</Badge> : null}
+                                    {v.isDemo ? <Badge tone="warn" onPhoto>Demostración</Badge> : null}
                 </GaleriaFicha>
               ) : (
-                <div className="relative aspect-[4/3] overflow-hidden panel-lux">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
                   <VehiclePlaceholder brand={v.brand} logo={logo} large />
                   <div className="absolute left-4 right-4 top-4 flex flex-wrap gap-2">
                     <Badge tone={STATUS_TONE[v.status]} dot onPhoto>{STATUS_LABEL[v.status]}</Badge>
-                    {consigned ? <Badge tone="silver" onPhoto>{CONSIGNMENT_LABEL}</Badge> : null}
-                    {v.isDemo ? <Badge tone="warn" onPhoto>Demostración</Badge> : null}
+                                        {v.isDemo ? <Badge tone="warn" onPhoto>Demostración</Badge> : null}
                   </div>
                 </div>
               )}
@@ -170,13 +168,13 @@ export default async function VehiculoPage({ params }: Params) {
               <div className="panel-lux p-6 sm:p-7 lg:sticky lg:top-[calc(var(--lux-nav-h)+1.5rem)]">
                 <div className="flex items-center gap-3">
                   {logo ? (
-                    <span className="icon-lux !h-10 !w-10 overflow-hidden">
-                      <Image src={logo.src} alt="" width={22} height={22} className={`h-5 w-5 object-contain ${LOGO_MODE_CLASS[logo.mode]}`} />
+                    <span className="flex h-8 w-8 items-center justify-center overflow-hidden">
+                      <Image src={logo.src} alt="" width={28} height={28} className={`h-7 w-7 object-contain ${LOGO_MODE_CLASS_CLARO[logo.mode]}`} />
                     </span>
                   ) : null}
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-silver">{v.brand}</p>
+                  <p className="text-sm font-medium text-ink-3">{nombreMarca(v.brand)}</p>
                 </div>
-                <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink">
+                <h1 className="mt-3 text-3xl font-medium leading-tight tracking-[-0.02em] text-ink">
                   {v.model}{v.trim ? <span className="text-ink-3"> {v.trim}</span> : null}
                 </h1>
                 <p className="mt-1 text-sm text-ink-3">{v.year} · {formatNumber(v.mileageKm)} km · {CATEGORY_LABEL[v.category]}</p>
@@ -204,8 +202,8 @@ export default async function VehiculoPage({ params }: Params) {
                 </div>
 
                 {consigned ? (
-                  <div className="mt-6 rounded-2xl border border-silver/30 bg-silver/5 p-4">
-                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-silver-bright">
+                  <div className="mt-6 rounded-2xl border border-line bg-surface-2 p-4">
+                    <p className="flex items-center gap-2 text-sm font-medium text-ink">
                       <Icon name="handshake" size={15} />
                       {CONSIGNMENT_LABEL}
                     </p>
@@ -228,7 +226,7 @@ export default async function VehiculoPage({ params }: Params) {
             <div className="lg:col-span-7">
               {/* Especificaciones */}
               <h2 className="mt-10 text-xl font-semibold text-ink">Especificaciones</h2>
-              <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-4">
+              <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
                 {specs.map((s) => (
                   <div key={s.label} className="bg-surface p-4">
                     <dt className="flex items-center gap-1.5 text-xs text-ink-4">
@@ -243,7 +241,7 @@ export default async function VehiculoPage({ params }: Params) {
               {v.highlights.length ? (
                 <>
                   <h2 className="mt-10 text-xl font-semibold text-ink">Destacados</h2>
-                  <ul className="mt-4 grid gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
                     {v.highlights.map((h) => (
                       <li key={h} className="flex items-center gap-3 bg-surface px-4 py-3.5 text-sm text-ink-2">
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ok/15 text-ok">
@@ -259,7 +257,11 @@ export default async function VehiculoPage({ params }: Params) {
               {v.description ? (
                 <>
                   <h2 className="mt-10 text-xl font-semibold text-ink">Descripción</h2>
-                  <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink-2">{v.description}</p>
+                  <div className="mt-3 max-w-2xl space-y-3 text-pretty text-base leading-relaxed text-ink-2">
+                    {limpiarDescripcion(v.description).map((parrafo, i) => (
+                      <p key={i}>{parrafo}</p>
+                    ))}
+                  </div>
                 </>
               ) : null}
             </div>
@@ -267,13 +269,13 @@ export default async function VehiculoPage({ params }: Params) {
         </div>
 
         {related.length ? (
-          <section className="w-full border-t border-line bg-void py-14 sm:py-20">
+          <section className="w-full border-t border-line bg-white py-20 lg:py-28">
             <div className="container-lux">
               <div className="flex items-end justify-between gap-4">
-                <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">También en stock</h2>
+                <h2 className="text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">También en stock</h2>
                 <Button href="/comprar" variant="secondary" size="sm">Ver todo</Button>
               </div>
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((r) => <VehicleCard key={r.id} vehicle={r} />)}
               </div>
             </div>
@@ -282,7 +284,7 @@ export default async function VehiculoPage({ params }: Params) {
         {!sold ? (
           <BarraCompraMovil
             precio={v.price !== null ? formatCurrency(v.price, "en-US", v.currency) : "Precio a consultar"}
-            detalle={`${v.brand} ${v.model} ${v.year} · ${formatNumber(v.mileageKm)} km`}
+            detalle={`${nombreMarca(v.brand)} ${v.model} ${v.year} · ${formatNumber(v.mileageKm)} km`}
             href={wa}
             etiqueta={v.status === "reservado" ? "Avisarme" : "WhatsApp"}
             objetivoId="cta-ficha"
@@ -292,4 +294,17 @@ export default async function VehiculoPage({ params }: Params) {
       <Footer />
     </div>
   );
+}
+
+/**
+ * Las descripciones se pegan desde WhatsApp y traen emojis (✅ 📍) como
+ * viñetas. En la ficha se muestran sin ellos; el texto original se conserva
+ * en la base para el portal.
+ */
+function limpiarDescripcion(texto: string): string[] {
+  return texto
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, " ")
+    .split(/\n+/)
+    .map((linea) => linea.replace(/\s{2,}/g, " ").trim())
+    .filter(Boolean);
 }

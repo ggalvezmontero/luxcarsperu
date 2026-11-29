@@ -179,7 +179,7 @@ export function CuentaAuthForm() {
   if (porVerificar) {
     return (
       <div className="mx-auto w-full max-w-md">
-        <div className="rounded-[22px] border border-line bg-surface p-6 sm:p-8">
+        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <VerificarCorreo
             email={porVerificar.email}
             variante="cuenta"
@@ -230,7 +230,7 @@ export function CuentaAuthForm() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mt-5 rounded-[22px] border border-line bg-surface p-6 sm:p-8"
+        className="mt-5 rounded-2xl border border-line bg-surface p-6 sm:p-8"
       >
         <h1 className="text-xl font-semibold text-ink">
           {mode === "ingresar" ? "Entra a tu cuenta" : "Crea tu cuenta"}

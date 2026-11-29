@@ -34,7 +34,7 @@ export default function FAQPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <BreadcrumbJsonLd items={[{ nombre: "Preguntas frecuentes", ruta: "/faq" }]} />
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         <FAQSection titulo="Todas las preguntas frecuentes" tituloComo="h1" />
         <Section tone="void" padding="tight">

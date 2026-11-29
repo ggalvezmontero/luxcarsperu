@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { FOTOS_PROCESO } from "@/lib/fotosProceso";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
@@ -8,7 +9,6 @@ import { Navbar } from "@/components/Navbar";
 import { Icon, WhatsAppIcon, type IconName } from "@/components/ui/Icon";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { LUXCARS_CONFIG } from "@/lib/config";
-import { FOTOS_PROCESO } from "@/lib/fotosProceso";
 import { OG_DEFAULTS, twitterCard } from "@/lib/seo";
 import { ORGANIZATION_ID, breadcrumbSchema } from "@/lib/structuredData";
 
@@ -141,7 +141,7 @@ const ESTADO = {
 function InformeDeEjemplo() {
   return (
     <div aria-hidden className="relative mx-auto w-full max-w-md">
-      <div className="rounded-[26px] border border-line bg-surface p-6 shadow-[var(--lux-shadow-lg)] sm:p-7">
+      <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--lux-shadow-lg)] sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-4">Informe de escaneo</p>
@@ -212,7 +212,7 @@ export default function EscaneoPage() {
       <Navbar />
       <main id="contenido" className="w-full flex-1">
         {/* Portada */}
-        <section className="relative isolate w-full overflow-hidden bg-void pt-[calc(var(--lux-nav-h)+3rem)] pb-14 sm:pt-[calc(var(--lux-nav-h)+4rem)] sm:pb-20">
+        <section className="on-dark relative isolate w-full overflow-hidden bg-void pt-[calc(var(--lux-nav-h)+3rem)] pb-14 sm:pt-[calc(var(--lux-nav-h)+4rem)] sm:pb-20 lg:min-h-[78svh]">
           <Image
             src={FOTOS_PROCESO.escaneo.src}
             alt={FOTOS_PROCESO.escaneo.alt}
@@ -221,18 +221,20 @@ export default function EscaneoPage() {
             sizes="100vw"
             className="-z-20 object-cover object-center"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-void/90 via-void/80 to-void" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-black/60 to-transparent" />
+          <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-black/55 to-transparent lg:w-3/5" />
           <div className="container-lux relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               {/* El h1 abarca la etiqueta y el titular: la etiqueta lleva la búsqueda y
                   el titular, la frase de marca. Se ve igual; Google lee las dos. */}
               <h1>
-                <span className="eyebrow">Escaneo pre-compra de autos usados en Lima</span>{" "}
-                <span className="mt-3 block max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                  Escanea el auto usado <span className="display-accent">antes de comprarlo</span>
+                <span className="eyebrow !text-white/75">Escaneo pre-compra de autos usados en Lima</span>{" "}
+                <span className="mt-5 block max-w-3xl text-balance display-serif text-5xl leading-[1.0] text-ink sm:text-6xl lg:text-[5.25rem]">
+                  Escanea el auto usado antes de comprarlo
                 </span>
               </h1>
-              <p className="mt-4 max-w-xl text-pretty text-base text-ink-2 sm:text-lg">
+              <p className="mt-6 max-w-lg text-pretty text-[17px] leading-[1.65] text-ink-2">
                 Vamos a donde está el auto con un escáner (scanner) automotriz profesional. Es una inspección
                 precompra a domicilio, con diagnóstico electrónico y visual en una hora: sabes lo que el aviso
                 no dice, con fallas guardadas, códigos borrados y kilometraje real, antes de pagar.
@@ -241,7 +243,7 @@ export default function EscaneoPage() {
                 <span className="text-3xl font-semibold tabular-nums tracking-tight text-ink">{soles(PRECIO.limaModerna)}</span>
                 <span className="text-sm text-ink-3">y se descuenta si luego compras, importas o consignas con nosotros</span>
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
                 <Button href={WA} variant="whatsapp" size="lg" data-ga-cta="escaneo_portada_agendar_whatsapp">
                   <WhatsAppIcon size={18} />
                   Agendar por WhatsApp
@@ -257,46 +259,53 @@ export default function EscaneoPage() {
           </div>
         </section>
 
-        <Section id="incluye" tone="bg">
-          <SectionHeader
-            eyebrow="Qué revisamos"
-            title="Lo que el escáner ve y tú no"
-            description="Un auto puede verse impecable y guardar fallas en su memoria. Esto es lo que leemos y probamos en cada visita."
-          />
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-2">
-            {REVISION.map((r) => (
-              <li key={r.title} className="flex items-start gap-4 bg-surface p-5 sm:p-6">
-                <span className="icon-lux !h-10 !w-10">
-                  <Icon name={r.icon} size={20} />
-                </span>
-                <span>
-                  <h3 className="text-base font-semibold leading-snug text-ink">{r.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-3">{r.text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <Section id="incluye" tone="void">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <SectionHeader
+                eyebrow="Qué revisamos"
+                title="Lo que el escáner ve y tú no"
+                description="Un auto puede verse impecable y guardar fallas en su memoria. Esto es lo que leemos y probamos en cada visita."
+              />
+              <ul className="mt-8 divide-y divide-line border-y border-line">
+                {REVISION.map((r) => (
+                  <li key={r.title} className="flex gap-4 py-5">
+                    <span className="icon-lux !h-10 !w-10 shrink-0">
+                      <Icon name={r.icon} size={18} />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-medium leading-snug text-ink">{r.title}</h3>
+                      <p className="mt-1 text-base leading-relaxed text-ink-2">{r.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-7">
+              <h2 className="text-balance display-serif text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-[3.5rem]">
+                Del aviso al informe, el mismo día
+              </h2>
+              <ol className="mt-8 divide-y divide-line border-y border-line">
+                {PASOS.map((s, i) => (
+                  <li key={s.title} className="flex gap-4 py-5">
+                    <span className="icon-lux shrink-0">
+                      <Icon name={s.icon} size={20} />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-medium text-ink">
+                        <span className="mr-2 tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+                        {s.title}
+                      </h3>
+                      <p className="mt-1 text-base leading-relaxed text-ink-2">{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </Section>
 
-        <Section tone="void">
-          <SectionHeader eyebrow="Cómo funciona" title="Del aviso al informe, el mismo día" />
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PASOS.map((s, i) => (
-              <li key={s.title} className="panel-lux p-6">
-                <div className="flex items-center justify-between">
-                  <span className="icon-lux">
-                    <Icon name={s.icon} size={24} />
-                  </span>
-                  <span className="text-sm font-semibold tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="precio" tone="bg">
+        <Section id="precio" tone="dark">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeader
@@ -305,10 +314,12 @@ export default function EscaneoPage() {
                 description="Incluye el traslado, el escaneo, la prueba de ruta y el informe. Lo que pagas se descuenta por completo de cualquier servicio que contrates después con Luxcars."
               />
               <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[22px] border border-silver/50 bg-surface-2 p-6">
-                  <dt className="text-sm text-ink-3">Lima Moderna</dt>
-                  <dd className="mt-2 text-4xl font-semibold tabular-nums tracking-tight text-ink">{soles(PRECIO.limaModerna)}</dd>
-                  <dd className="mt-2 text-xs leading-relaxed text-ink-4">San Isidro, Miraflores, Surco, San Borja, La Molina y distritos vecinos.</dd>
+                {/* Dentro de la banda oscura: la tarjeta destacada es blanca y el texto
+                    va en negro explícito, no en `ink` (que ahí es blanco). */}
+                <div className="rounded-2xl bg-white p-6 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)]">
+                  <dt className="text-sm text-[#4f4f57]">Lima Moderna</dt>
+                  <dd className="mt-2 text-4xl font-semibold tabular-nums tracking-tight text-[#111114]">{soles(PRECIO.limaModerna)}</dd>
+                  <dd className="mt-2 text-xs leading-relaxed text-[#66666f]">San Isidro, Miraflores, Surco, San Borja, La Molina y distritos vecinos.</dd>
                 </div>
                 <div className="panel-lux p-6">
                   <dt className="text-sm text-ink-3">Resto de Lima</dt>
@@ -319,42 +330,37 @@ export default function EscaneoPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="panel-lux p-6 sm:p-8">
-                <h3 className="text-xl font-semibold text-ink">Gratis en tres casos</h3>
-                <ol className="mt-6 space-y-5">
+              <div>
+                <h3 className="text-2xl font-medium tracking-[-0.01em] text-ink">Gratis en tres casos</h3>
+                <ol className="mt-6 divide-y divide-line border-y border-line">
                   {GRATIS.map((g, i) => (
-                    <li key={g.title} className="flex gap-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ok/15 text-sm font-semibold tabular-nums text-ok">
-                        {i + 1}
-                      </span>
-                      <span>
-                        <span className="block font-semibold text-ink">{g.title}</span>
-                        <span className="mt-1 block text-sm leading-relaxed text-ink-3">{g.text}</span>
-                      </span>
+                    <li key={g.title} className="py-5">
+                      <h4 className="text-xl font-medium text-ink">
+                        <span className="mr-2 tabular-nums text-ink-4">{i + 1}</span>
+                        {g.title}
+                      </h4>
+                      <p className="mt-1 text-base leading-relaxed text-ink-2">{g.text}</p>
                     </li>
                   ))}
                 </ol>
-                <p className="mt-7 border-t border-line pt-5 text-sm leading-relaxed text-ink-3">
-                  Además, todos los sábados hacemos el <span className="font-semibold text-ink-2">Sábado de Escaneo</span>: diez
+                <p className="mt-6 text-base leading-relaxed text-ink-2">
+                  Además, todos los sábados hacemos el <span className="font-semibold text-ink">Sábado de Escaneo</span>: diez
                   cupos sin costo en formato express de 20 minutos. Reserva el tuyo por WhatsApp con el modelo de tu auto y te
                   confirmamos la hora el viernes.
                 </p>
               </div>
             </div>
           </div>
-        </Section>
-
-        <Section tone="void" padding="tight">
-          <div className="flex flex-col gap-4 panel-lux p-6 sm:flex-row sm:items-start sm:gap-5 sm:p-8">
-            <span className="icon-lux">
-              <Icon name="info" size={22} />
+          <div className="mt-12 flex gap-4 border-t border-line pt-6">
+            <span className="icon-lux shrink-0">
+              <Icon name="info" size={20} />
             </span>
             <div>
-              <h2 className="text-lg font-semibold text-ink">Lo que el escaneo no es</h2>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-3">
-                No es una inspección mecánica completa de taller ni una garantía. Es un diagnóstico electrónico y visual
-                con fines informativos: te dice qué preguntar, cuánto negociar y cuándo conviene no comprar.
-              </p>
+            <h2 className="text-xl font-medium text-ink">Lo que el escaneo no es</h2>
+            <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-2">
+              No es una inspección mecánica completa de taller ni una garantía. Es un diagnóstico electrónico y visual
+              con fines informativos: te dice qué preguntar, cuánto negociar y cuándo conviene no comprar.
+            </p>
             </div>
           </div>
         </Section>
@@ -369,16 +375,16 @@ export default function EscaneoPage() {
               />
             </div>
             <div className="lg:col-span-8">
-              <div className="divide-y divide-line panel-lux">
+              <div className="divide-y divide-line border-y border-line">
                 {PREGUNTAS.map((item) => (
-                  <details key={item.question} className="group px-5 sm:px-6">
+                  <details key={item.question} className="group">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
                       {item.question}
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:border-silver group-open:text-ink">
-                        <Icon name="close" size={16} className="rotate-45" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:text-ink">
+                        <Icon name="close" size={18} className="rotate-45" />
                       </span>
                     </summary>
-                    <p className="pb-6 pr-12 text-sm leading-relaxed text-ink-2 sm:text-[15px]">{item.answer}</p>
+                    <p className="pb-6 pr-12 text-base leading-relaxed text-ink-2">{item.answer}</p>
                   </details>
                 ))}
               </div>

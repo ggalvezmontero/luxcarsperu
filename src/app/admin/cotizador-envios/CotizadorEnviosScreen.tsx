@@ -192,7 +192,7 @@ export function CotizadorEnviosScreen() {
           <FormularioEnvio valor={form} onChange={setForm} anioActual={anioActual} recorridoKm={resultado.recorridoKm} />
 
           {/* Barra de acciones: se pega al borde inferior mientras se recorre el formulario. */}
-          <div className="sticky bottom-0 z-10 -mx-1 rounded-lux border border-line bg-bg/90 p-4 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] backdrop-blur">
+          <div className="sticky bottom-0 z-10 -mx-1 rounded-lux border border-line bg-bg/90 p-4 shadow-[0_-8px_24px_rgba(17,17,20,0.10)] backdrop-blur">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-3">Total referencial</p>

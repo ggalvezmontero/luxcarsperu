@@ -106,7 +106,7 @@ export function PhoneInput({
           onChange(unirTelefono(pais, escrito) || (pais.iso === "PE" ? "" : `+${pais.codigo} `));
         }}
         placeholder={ejemploDeNumero(pais)}
-        className="min-w-0 flex-1 self-stretch rounded-r-[inherit] bg-transparent px-3 text-base tabular-nums text-ink placeholder:text-ink-4 focus:outline-none"
+        className="w-0 min-w-0 flex-1 self-stretch rounded-r-[inherit] bg-transparent px-3 text-base tabular-nums text-ink placeholder:text-ink-4 focus:outline-none"
       />
     </div>
   );

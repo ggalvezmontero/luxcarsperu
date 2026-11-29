@@ -95,14 +95,14 @@ export default async function SharedQuotePage({ params }: Props) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         <Section tone="bg" padding="tight">
           <div className="mx-auto w-full max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-4">
               Estimado de importación
             </p>
-            <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+            <h1 className="mt-2 text-3xl font-medium leading-tight tracking-[-0.02em] text-ink sm:text-4xl">
               {vehicleName}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-ink-3">
@@ -110,7 +110,7 @@ export default async function SharedQuotePage({ params }: Props) {
             </p>
 
             {evaluation.kind === "ready" ? (
-              <div className="glow-lux mt-8 rounded-[22px] border border-line p-6 sm:p-8">
+              <div className="glow-lux mt-8 rounded-2xl border border-line p-6 sm:p-8">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-4">
                   Puesto en Lima, con placas
                 </p>
@@ -126,7 +126,7 @@ export default async function SharedQuotePage({ params }: Props) {
                   <QuoteChips estimate={evaluation.estimate} />
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-line bg-void/40 p-4">
+                <div className="mt-6 rounded-2xl border border-line bg-surface-2/60 p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-4">
                     Efectivo el día del despacho
                   </p>
@@ -185,7 +185,7 @@ export default async function SharedQuotePage({ params }: Props) {
                 </p>
               </div>
             ) : (
-              <div className="glow-lux mt-8 rounded-[22px] border border-line p-6 sm:p-8">
+              <div className="glow-lux mt-8 rounded-2xl border border-line p-6 sm:p-8">
                 <div className="flex items-start gap-3 rounded-2xl border border-warn/30 bg-warn/10 p-4 text-sm leading-relaxed text-ink">
                   <Icon name="alert" size={18} className="mt-0.5 shrink-0 text-warn" />
                   <span>{evaluation.reason}</span>

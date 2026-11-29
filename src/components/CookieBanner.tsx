@@ -92,33 +92,33 @@ export function CookieBanner() {
       role="region"
       aria-labelledby="cookie-banner-titulo"
       aria-describedby="cookie-banner-texto"
-      className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-md"
+      className="fixed inset-x-0 bottom-0 z-50"
     >
-      <div className="rounded-2xl border border-line bg-surface/95 p-4 shadow-[var(--lux-shadow-lg)] backdrop-blur-xl sm:p-5">
-        <h2 id="cookie-banner-titulo" className="text-sm font-semibold text-ink">
-          Usamos cookies
-        </h2>
-        <p id="cookie-banner-texto" className="mt-1 text-xs leading-relaxed text-ink-3">
-          Esenciales para que el sitio funcione y opcionales para mejorar tu experiencia.{" "}
-          <Link href="/cookies" className="text-ink-2 underline underline-offset-2 hover:text-ink">
-            Más información<span className="sr-only"> sobre nuestro uso de cookies</span>
-          </Link>
-        </p>
-        <div className="mt-3 flex gap-2">
-          <button
-            type="button"
-            onClick={handleReject}
-            className="min-h-10 flex-1 rounded-full border border-line-strong px-4 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
-          >
-            Rechazar<span className="sr-only"> las cookies opcionales</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleAccept}
-            className="min-h-10 flex-1 rounded-full bg-ink px-4 text-sm font-semibold text-void transition-colors hover:bg-silver-bright"
-          >
-            Aceptar<span className="sr-only"> las cookies opcionales</span>
-          </button>
+      <div className="border-t border-line bg-surface/95 backdrop-blur-xl">
+        <div className="container-lux flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <p id="cookie-banner-texto" className="text-xs leading-relaxed text-ink-3 sm:text-sm">
+            <span id="cookie-banner-titulo" className="font-semibold text-ink">Usamos cookies.</span>{" "}
+            Esenciales para que el sitio funcione y opcionales para mejorar tu experiencia.{" "}
+            <Link href="/cookies" className="text-ink-2 underline underline-offset-2 hover:text-ink">
+              Más información<span className="sr-only"> sobre nuestro uso de cookies</span>
+            </Link>
+          </p>
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={handleReject}
+              className="min-h-9 rounded-full border border-line-strong px-4 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+            >
+              Rechazar<span className="sr-only"> las cookies opcionales</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleAccept}
+              className="min-h-9 rounded-full bg-ink px-4 text-sm font-semibold text-void transition-colors hover:bg-silver-bright"
+            >
+              Aceptar<span className="sr-only"> las cookies opcionales</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

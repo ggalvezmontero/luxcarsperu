@@ -64,6 +64,15 @@ type Props = { params: Promise<{ modelo: string }> };
 
 const { contact, brandName } = LUXCARS_CONFIG;
 
+/** Icono de cada tipo de aviso del modelo ("Lo que debes saber antes de pedirlo"). */
+const AVISO_ICONO = {
+  homologacion: "shield",
+  normativa: "fileCheck",
+  origen: "globe",
+  disponibilidad: "clock",
+  precio: "tag",
+} as const;
+
 /**
  * Misma red de seguridad que /importar: el portal pide regenerar al guardar un
  * ejemplo y, si ese aviso se pierde, la página se rehace una vez al día (que
@@ -138,14 +147,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: twitterCard(ogTitle, description, [imagen.url]),
   };
 }
-
-const AVISO_ICONO = {
-  homologacion: "shield",
-  normativa: "fileCheck",
-  origen: "globe",
-  disponibilidad: "clock",
-  precio: "tag",
-} as const;
 
 export default async function ModeloPage({ params }: Props) {
   const { modelo } = await params;
@@ -258,7 +259,7 @@ export default async function ModeloPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         <div className="container-lux py-6 sm:py-8">
           <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-2 text-sm text-ink-4">
@@ -275,17 +276,17 @@ export default async function ModeloPage({ params }: Props) {
 
           <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="eyebrow">
+              <p className="text-sm text-ink-3">
                 <Link href="/importar" className="transition-colors hover:text-ink">Importación de autos a pedido</Link>
               </p>
-              <h1 className="mt-3 text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              <h1 className="mt-3 text-balance display-serif text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-[3.5rem]">
                 Importar {nombreConArticulo} a Perú
               </h1>
-              <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-ink-2 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-pretty text-[17px] leading-[1.65] text-ink-2">
                 Precio en Estados Unidos, tributos SUNAT y costo final puesto en Lima con placas. {v.detail}
               </p>
 
-              <div className="relative mt-8 aspect-[4/3] overflow-hidden panel-lux-2">
+              <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-xl bg-surface-2">
                 {v.imageSrc ? (
                   <Image
                     src={v.imageSrc}
@@ -296,7 +297,7 @@ export default async function ModeloPage({ params }: Props) {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[radial-gradient(70%_60%_at_50%_40%,#2a2a2f_0%,#121214_100%)] text-ink-4">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[radial-gradient(70%_60%_at_50%_40%,#ffffff_0%,#e9e9ec_100%)] text-ink-4">
                     <Icon name="camera" size={30} />
                     <span className="text-sm">Fotos de la unidad por WhatsApp</span>
                   </div>
@@ -320,7 +321,7 @@ export default async function ModeloPage({ params }: Props) {
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="glow-lux rounded-[22px] border border-line p-6 sm:p-7 lg:sticky lg:top-[calc(var(--lux-nav-h)+1.5rem)]">
+              <div className="panel-lux p-6 sm:p-7 lg:sticky lg:top-[calc(var(--lux-nav-h)+1.5rem)]">
                 {evaluacion.kind === "ready" ? (
                   <>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-4">
@@ -451,7 +452,7 @@ export default async function ModeloPage({ params }: Props) {
                       {formatCurrency(evaluacion.estimate.finalEstimate)}
                     </p>
                   </div>
-                  <div className="mt-5 rounded-2xl border border-line bg-void/40 p-4">
+                  <div className="mt-5 rounded-2xl border border-line bg-surface-2/60 p-4">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-4">
                       Efectivo el día del despacho
                     </p>
@@ -478,10 +479,10 @@ export default async function ModeloPage({ params }: Props) {
                   <table className="w-full min-w-[32rem] text-left text-sm">
                     <thead>
                       <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-ink-4">
-                        <th scope="col" className="px-5 py-4 font-semibold">Escenario</th>
-                        <th scope="col" className="px-5 py-4 text-right font-semibold">Precio EE.UU.</th>
-                        <th scope="col" className="px-5 py-4 text-right font-semibold">Tributos</th>
-                        <th scope="col" className="px-5 py-4 text-right font-semibold">Puesto en Lima</th>
+                        <th scope="col" className="whitespace-nowrap px-5 py-4 font-semibold">Escenario</th>
+                        <th scope="col" className="whitespace-nowrap px-5 py-4 text-right font-semibold">Precio EE.UU.</th>
+                        <th scope="col" className="whitespace-nowrap px-5 py-4 text-right font-semibold">Tributos</th>
+                        <th scope="col" className="whitespace-nowrap px-5 py-4 text-right font-semibold">Puesto en Lima</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-line">
@@ -507,19 +508,19 @@ export default async function ModeloPage({ params }: Props) {
             title="Dónde se fabrica decide cuánto paga"
             description="El 0% de ad valorem no se gana por comprar en Miami: exige que el vehículo sea nuevo, originario de Estados Unidos y que llegue con certificado de origen."
           />
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
-            <div className="panel-lux p-6">
+          <div className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-12">
+            <div className="border-t border-line pt-5">
               <span className="icon-lux">
-                <Icon name="building" size={24} />
+                <Icon name="building" size={22} />
               </span>
               <h3 className="mt-5 text-lg font-semibold text-ink">Ensamblado en {v.assemblyCountry}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-3">
+              <p className="mt-2 text-base leading-relaxed text-ink-2">
                 {v.assemblyPlant ? `Planta: ${v.assemblyPlant}.` : "La planta depende de la unidad concreta."}
               </p>
             </div>
-            <div className="panel-lux p-6 lg:col-span-2">
+            <div className="border-t border-line pt-5 lg:col-span-2">
               <span className="icon-lux">
-                <Icon name="percent" size={24} />
+                <Icon name="percent" size={22} />
               </span>
               <h3 className="mt-5 text-lg font-semibold text-ink">
                 {v.adValorem === "candidato-0"
@@ -528,9 +529,9 @@ export default async function ModeloPage({ params }: Props) {
                     ? "Ad valorem según el VIN de la unidad"
                     : "Paga 6% de ad valorem"}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{v.adValoremNote}</p>
+              <p className="mt-2 text-base leading-relaxed text-ink-2">{v.adValoremNote}</p>
               {evaluacion.kind === "ready" ? (
-                <p className="mt-3 text-sm leading-relaxed text-ink-2">
+                <p className="mt-3 text-base leading-relaxed text-ink-2">
                   {describeOrigin(evaluacion.originInfo, evaluacion.estimate)}
                 </p>
               ) : null}
@@ -542,15 +543,15 @@ export default async function ModeloPage({ params }: Props) {
               <h3 className="text-xl font-semibold tracking-tight text-ink">
                 Lo que debes saber antes de pedirlo
               </h3>
-              <ul className="mt-5 grid gap-4 lg:grid-cols-2">
+              <ul className="mt-5 grid gap-x-10 lg:grid-cols-2">
                 {v.warnings.map((w) => (
-                  <li key={w.title} className="flex gap-4 panel-lux p-6">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-warn/10 text-warn">
+                  <li key={w.title} className="flex gap-4 border-t border-line py-5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-warn/10 text-warn">
                       <Icon name={AVISO_ICONO[w.kind] ?? "info"} size={20} />
                     </span>
                     <div>
-                      <h4 className="text-base font-semibold text-ink">{w.title}</h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{w.detail}</p>
+                      <h4 className="text-lg font-semibold text-ink">{w.title}</h4>
+                      <p className="mt-2 text-base leading-relaxed text-ink-2">{w.detail}</p>
                     </div>
                   </li>
                 ))}
@@ -568,20 +569,19 @@ export default async function ModeloPage({ params }: Props) {
               />
               <Button href="/como-funciona" variant="secondary" className="mt-6">
                 Ver el proceso paso a paso
-                <Icon name="arrowRight" size={16} />
               </Button>
             </div>
             <div className="lg:col-span-8">
-              <div className="divide-y divide-line panel-lux">
+              <div className="divide-y divide-line border-y border-line">
                 {preguntas.map((item, i) => (
-                  <details key={item.pregunta} className="group px-5 sm:px-6" open={i === 0}>
+                  <details key={item.pregunta} className="group" open={i === 0}>
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
                       <h3 className="text-base font-medium">{item.pregunta}</h3>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:border-silver group-open:text-ink">
-                        <Icon name="close" size={16} className="rotate-45" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:text-ink">
+                        <Icon name="close" size={18} className="rotate-45" />
                       </span>
                     </summary>
-                    <p className="pb-6 pr-12 text-sm leading-relaxed text-ink-2 sm:text-[15px]">
+                    <p className="pb-6 pr-12 text-base leading-relaxed text-ink-2">
                       {item.respuesta}
                     </p>
                   </details>
@@ -600,20 +600,19 @@ export default async function ModeloPage({ params }: Props) {
               action={
                 <Button href="/importar" variant="secondary">
                   Importación de autos a pedido
-                  <Icon name="arrowRight" size={16} />
                 </Button>
               }
             />
-            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {otros.map((o) => (
-                <li key={o.id}>
+            <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+              {otros.slice(0, 12).map((o) => (
+                <li key={o.id} className="bg-surface">
                   <Link
                     href={rutaModelo(o.id)}
-                    className="group flex h-full items-center justify-between gap-4 panel-lux p-5 transition-colors hover:border-line-strong"
+                    className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-2 sm:px-6"
                   >
-                    <span>
+                    <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
                       <span className="block text-base font-semibold leading-snug text-ink">{o.name}</span>
-                      <span className="mt-1 block text-sm tabular-nums text-ink-3">
+                      <span className="mt-0.5 block text-sm tabular-nums text-ink-3 sm:mt-0">
                         {precioEnOrigen(o)} en EE.UU.
                       </span>
                     </span>
@@ -622,10 +621,19 @@ export default async function ModeloPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {otros.length > 12 ? (
+              <Link
+                href="/importar#mas-buscados"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink underline underline-offset-4"
+              >
+                Ver todos los modelos
+                <Icon name="arrowRight" size={16} />
+              </Link>
+            ) : null}
           </Section>
         ) : null}
 
-        <Section tone="void" padding="tight">
+        <Section tone={otros.length > 0 ? "void" : "bg"} padding="tight">
           <CtaBand
             title={`¿Buscas ${nombreConArticulo}?`}
             text="Dinos la versión y el color. Te mandamos unidades reales en dealers de Estados Unidos con el costo final por escrito."

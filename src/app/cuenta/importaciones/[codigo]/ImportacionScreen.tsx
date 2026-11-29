@@ -82,7 +82,7 @@ export function ImportacionScreen({ codigo }: { codigo: string }) {
   if (error) {
     return (
       <Section tone="bg" padding="tight">
-        <div role="alert" className="rounded-[22px] border border-danger/30 bg-danger/10 p-6 text-center">
+        <div role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-6 text-center">
           <p className="text-sm text-ink-2">No se pudo cargar tu importación.</p>
           <Button variant="secondary" size="sm" className="mt-4" onClick={() => void load()}>Reintentar</Button>
         </div>
@@ -93,7 +93,7 @@ export function ImportacionScreen({ codigo }: { codigo: string }) {
   if (!ctx) {
     return (
       <Section tone="bg" padding="tight">
-        <div className="rounded-[22px] border border-line bg-surface p-6 text-center">
+        <div className="rounded-2xl border border-line bg-surface p-6 text-center">
           <p className="text-sm font-semibold text-ink">No encontramos esta importación en tu cuenta</p>
           <p className="mt-2 text-sm text-ink-3">
             Revisa el código ({codigoNormal}) o escríbenos: puede que tu cuenta todavía no esté vinculada al expediente.
@@ -145,7 +145,7 @@ export function ImportacionScreen({ codigo }: { codigo: string }) {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <article className="rounded-[22px] border border-line bg-surface p-6">
+          <article className="rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-lg font-semibold text-ink">Qué necesitamos de ti</h2>
             <p className="mt-1 text-sm text-ink-3">{def.queNecesitamos}</p>
             {pendientes.length === 0 ? (
@@ -166,7 +166,7 @@ export function ImportacionScreen({ codigo }: { codigo: string }) {
             )}
           </article>
 
-          <article className="rounded-[22px] border border-line bg-surface p-6">
+          <article className="rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-lg font-semibold text-ink">Documentos</h2>
             {ctx.documentos.length === 0 ? (
               <p className="mt-3 text-sm text-ink-3">Cuando generemos tu contrato y sus anexos, los verás aquí para descargarlos.</p>
@@ -196,7 +196,7 @@ export function ImportacionScreen({ codigo }: { codigo: string }) {
             <p className="mt-3 text-xs text-ink-4">Los enlaces de descarga son personales y duran cinco minutos.</p>
           </article>
 
-          <article className="rounded-[22px] border border-line bg-surface p-6">
+          <article className="rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-lg font-semibold text-ink">Actividad</h2>
             {eventos.length === 0 ? (
               <p className="mt-3 text-sm text-ink-3">Todavía no hay movimientos.</p>
@@ -219,7 +219,7 @@ export function ImportacionScreen({ codigo }: { codigo: string }) {
         <div className="space-y-6">
           <Dinero ctx={ctx} hoy={hoy} />
 
-          <article className="rounded-[22px] border border-line bg-surface p-6">
+          <article className="rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-base font-semibold text-ink">Tu vehículo</h2>
             <dl className="mt-3 grid gap-2 text-sm">
               <Fila k="Modelo" v={autoDe(e.vehiculo)} />
@@ -232,7 +232,7 @@ export function ImportacionScreen({ codigo }: { codigo: string }) {
             </dl>
           </article>
 
-          <article className="rounded-[22px] border border-line bg-surface p-6">
+          <article className="rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-base font-semibold text-ink">Embarque</h2>
             {ctx.embarque ? (
               <dl className="mt-3 grid gap-2 text-sm">
@@ -319,7 +319,7 @@ function TareaCliente({
   const vencida = Boolean(t.venceEl && t.venceEl < hoy);
 
   return (
-    <li className="rounded-2xl border border-line bg-void/40 p-4">
+    <li className="rounded-2xl border border-line bg-surface-2/60 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="font-semibold text-ink">{t.titulo}</p>
         {t.venceEl ? (
@@ -507,7 +507,7 @@ function Dinero({ ctx, hoy }: { ctx: ContextoExpediente; hoy: string }) {
   if (ctx.hitos.length === 0 && libro.length === 0) return null;
 
   return (
-    <article className="rounded-[22px] border border-line bg-surface p-6">
+    <article className="rounded-2xl border border-line bg-surface p-6">
       <h2 className="text-base font-semibold text-ink">Tus cinco pagos</h2>
       <p className="mt-1 text-sm leading-relaxed text-ink-2">Pagas todo a una sola cuenta: Fondos de Clientes de LUXCARS. Solo el Pago 4 va directo a SUNAT.</p>
       {pagosCliente.length > 0 ? (

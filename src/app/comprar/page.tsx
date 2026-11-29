@@ -5,13 +5,13 @@ import { Navbar } from "@/components/Navbar";
 import { ScanBand } from "@/components/home/ScanBand";
 import { CtaBand } from "@/components/CtaBand";
 import { Section } from "@/components/ui/Section";
-import { Icon, type IconName } from "@/components/ui/Icon";
 import { LUXCARS_CONFIG } from "@/lib/config";
 import { OG_DEFAULTS, twitterCard } from "@/lib/seo";
 import { getStockForIsr } from "@/lib/stock";
 import { StockExplorer } from "./StockExplorer";
 import { BusquedaLocalSection } from "@/components/comprar/BusquedaLocalSection";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { Icon, type IconName } from "@/components/ui/Icon";
 
 /* SEO (2026-11-10, pedido del dueño): la página responde a "comprar autos de
    lujo en Lima" y sus variantes ("carros de lujo", "autos de alta gama",
@@ -69,7 +69,7 @@ export default async function ComprarPage() {
       <Navbar />
       <main id="contenido" className="w-full flex-1">
         {/* Portada con foto de Lima (Licencia Unsplash; procedencia en docs/FOTOS.md) */}
-        <section className="relative isolate w-full overflow-hidden bg-void pt-[calc(var(--lux-nav-h)+3rem)] pb-10 sm:pt-[calc(var(--lux-nav-h)+4rem)] sm:pb-14">
+        <section className="on-dark relative isolate flex min-h-[70svh] w-full items-end overflow-hidden bg-void pt-[var(--lux-nav-h)]">
           <Image
             src="/images/lima/costa-verde-noche.webp"
             alt="La Costa Verde de Lima de noche, con las estelas de luz de los autos junto al mar y el muelle de La Rosa Náutica"
@@ -78,34 +78,39 @@ export default async function ComprarPage() {
             sizes="100vw"
             className="-z-20 object-cover object-[center_60%]"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-void/75 via-void/35 to-void" />
-          <div className="container-lux relative">
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-black/60 to-transparent" />
+          <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-black/55 to-transparent lg:w-1/2" />
+          <div className="container-lux relative pb-12 pt-20 sm:pb-16">
             {/* El h1 abarca la etiqueta y el titular: la etiqueta lleva la búsqueda y
                 el titular, la frase de marca. Se ve igual; Google lee las dos. */}
             <h1>
-              <span className="eyebrow">Comprar autos de lujo en Lima</span>{" "}
-              <span className="mt-3 block max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Autos de alta gama disponibles <span className="display-accent">hoy en Lima</span>
+              <span className="eyebrow !text-white/75">Comprar autos de lujo en Lima</span>{" "}
+              <span className="mt-5 block max-w-3xl text-balance display-serif text-5xl leading-[1.0] text-ink sm:text-6xl lg:text-[5.25rem]">
+                Autos de alta gama disponibles hoy en Lima
               </span>
             </h1>
-            <p className="mt-4 max-w-xl text-pretty text-base text-ink-2 sm:text-lg">
+            <p className="mt-6 max-w-lg text-pretty text-[17px] leading-[1.65] text-ink-2">
               Carros, camionetas y deportivos de lujo seminuevos en venta en San Isidro: stock propio y autos de clientes en consignación, siempre identificados. Verificados, con documentos en regla y listos para entregar.
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-              {PROMESAS.map((p) => (
-                <li key={p.title} className="flex items-center gap-3 rounded-2xl border border-line/80 bg-void/60 p-4 backdrop-blur">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-silver-bright">
-                    <Icon name={p.icon} size={20} />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold text-ink">{p.title}</span>
-                    <span className="block text-xs text-ink-3">{p.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
+
+        {/* Tres promesas: banda blanca con celdas altas y filetes verticales,
+            fuera de la foto (mismo patrón que /vender). */}
+        <Section tone="void" padding="none" className="border-b border-line">
+          <ul className="grid sm:grid-cols-3 sm:divide-x sm:divide-line">
+            {PROMESAS.map((p) => (
+              <li key={p.title} className="border-b border-line py-8 last:border-b-0 sm:border-b-0 sm:px-10 sm:py-14 sm:first:pl-0 sm:last:pr-0">
+                <span className="icon-lux">
+                  <Icon name={p.icon} size={20} />
+                </span>
+                <h3 className="mt-5 text-2xl font-medium leading-tight tracking-[-0.02em] text-ink sm:text-3xl">{p.title}</h3>
+                <p className="mt-3 max-w-xs text-[17px] leading-[1.65] text-ink-2">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
         <StockExplorer stock={stock} />
 
@@ -113,7 +118,7 @@ export default async function ComprarPage() {
 
         <ScanBand />
 
-        <Section tone="void" padding="tight">
+        <Section tone="bg" padding="tight">
           <CtaBand
             title="¿No está el que buscas?"
             text="Dinos cuál y lo buscamos en Lima o lo importamos de Estados Unidos. Sigues el avance desde tu cuenta."

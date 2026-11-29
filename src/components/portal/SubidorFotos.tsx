@@ -836,18 +836,18 @@ export function SubidorFotos({ vehiculoId }: { vehiculoId: string }) {
                     </div>
                   )}
 
-                  <span className="absolute left-3 top-3 rounded-full bg-void/70 px-2 py-1 font-mono text-[11px] text-ink-2">
+                  <span className="on-dark absolute left-3 top-3 rounded-full bg-void/70 px-2 py-1 font-mono text-[11px] text-ink-2">
                     {String(indice + 1).padStart(2, "0")}
                   </span>
 
                   {foto.esPortada ? (
-                    <span className="absolute right-3 top-3 rounded-full bg-silver px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-void">
+                    <span className="on-dark absolute right-3 top-3 rounded-full bg-silver px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-void">
                       Portada
                     </span>
                   ) : null}
 
                   {foto.local ? (
-                    <span className="absolute bottom-3 left-3 rounded-full bg-void/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-warn">
+                    <span className="on-dark absolute bottom-3 left-3 rounded-full bg-void/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-warn">
                       Sin guardar
                     </span>
                   ) : null}

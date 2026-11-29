@@ -43,7 +43,7 @@ export function BarraCompraMovil({
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-void/90 backdrop-blur-xl transition-transform duration-300 lg:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-line bg-void/90 backdrop-blur-xl transition-transform duration-300 lg:hidden",
         "pb-[env(safe-area-inset-bottom)]",
         visible ? "translate-y-0" : "translate-y-full",
       )}
@@ -60,7 +60,7 @@ export function BarraCompraMovil({
           rel="noopener noreferrer"
           data-ga-cta="vehiculo_whatsapp_barra"
           tabIndex={visible ? 0 : -1}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-void transition-colors hover:bg-[#1fb857]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1fb857]"
         >
           <WhatsAppIcon size={18} />
           {etiqueta}

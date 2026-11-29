@@ -275,7 +275,6 @@ export function FiltroRetorno({ anio, aniosFuera }: { anio: number; aniosFuera: 
               {resultado.veredicto === "no-entra" ? (
                 <Button href="/importar" variant="accent" size="lg" data-ga-cta="retorno_filtro_importar">
                   Ver cómo te conseguimos uno que sí entra
-                  <Icon name="arrowRight" size={18} />
                 </Button>
               ) : (
                 <Button

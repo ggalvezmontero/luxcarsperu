@@ -12,6 +12,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import Link from "next/link";
 import { LUXCARS_CONFIG } from "@/lib/config";
+import { LOGO_MODE_CLASS_CLARO, findBrandLogo } from "@/lib/brandLogos";
 import { rutaGuia } from "@/lib/guias";
 import { casoDePortada } from "@/lib/importExamples/casoPortada";
 import { MARCAS_IMPORTABLES, rutaMarca } from "@/lib/importExamples/marca";
@@ -251,8 +252,7 @@ export default function ImportarPage() {
       <BreadcrumbJsonLd items={[{ nombre: "Importar", ruta: "/importar" }]} />
       <Navbar />
       <main id="contenido" className="w-full flex-1">
-        {/* Portada con foto */}
-        <section className="relative isolate flex min-h-[70svh] w-full items-end overflow-hidden bg-void pt-[var(--lux-nav-h)]">
+        <section className="on-dark relative isolate flex min-h-[70svh] w-full items-end overflow-hidden bg-void pt-[var(--lux-nav-h)]">
           <Image
             src="/images/portadas/importar-terminal-contenedores.webp"
             alt="Vista aérea de un terminal portuario con contenedores y grúas"
@@ -261,27 +261,25 @@ export default function ImportarPage() {
             sizes="100vw"
             className="-z-20 object-cover"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-void via-void/75 to-void/20" />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-48 bg-gradient-to-b from-void/80 to-transparent"
-          />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-black/60 to-transparent" />
+          <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-black/55 to-transparent lg:w-2/3" />
           <div className="container-lux relative pb-12 pt-20 sm:pb-16">
             {/* El h1 abarca la etiqueta y el titular: la etiqueta lleva la búsqueda y
                 el titular, la frase de marca. Se ve igual; Google lee las dos. */}
             <h1>
-              <span className="eyebrow">{TITULO_SEO}</span>{" "}
-              <span className="mt-3 block max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                El auto exacto que quieres, <span className="display-accent">puesto en Lima</span>
+              <span className="eyebrow !text-white/75">{TITULO_SEO}</span>{" "}
+              <span className="mt-5 block max-w-3xl text-balance display-serif text-5xl leading-[1.0] text-ink sm:text-6xl lg:text-[5.25rem]">
+                El auto exacto que quieres, puesto en Lima
               </span>
             </h1>
-            <p className="mt-4 max-w-xl text-pretty text-base text-ink-2 sm:text-lg">
+            <p className="mt-6 max-w-lg text-pretty text-[17px] leading-[1.65] text-ink-2">
               Elige el auto o la camioneta, nuevo o seminuevo, en cualquier estado de EE.UU. Lo inspeccionamos antes de pagar y te lo entregamos en Lima con placas.
             </p>
-            <p className="mt-3 text-xs text-ink-4">
+            <p className="mt-4 text-sm text-ink-3">
               Actualizada el {fechaLarga(ACTUALIZADA)} · Tasas y costos vigentes, los mismos que aplica la calculadora
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
               <Button href="/calculadora" variant="accent" size="lg" data-ga-cta="importar_portada_calculadora">
                 <Icon name="calculator" size={18} />
                 Calcular mi importación
@@ -290,104 +288,101 @@ export default function ImportarPage() {
                 Ver el proceso
               </Button>
             </div>
-            <ul className="mt-8 grid max-w-2xl grid-cols-3 gap-3 text-center sm:text-left">
-              {[
-                ["30–60", "días de entrega"],
-                ["USD 30k", "inversión mínima"],
-                ["150", "puntos de inspección"],
-              ].map(([n, l]) => (
-                <li key={l} className="rounded-2xl border border-line/80 bg-void/60 p-3 backdrop-blur sm:p-4">
-                  <p className="whitespace-nowrap text-lg font-semibold tabular-nums text-ink sm:text-2xl">{n}</p>
-                  <p className="text-[11px] text-ink-3 sm:text-xs">{l}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
+
+        {/* Tres cifras: banda blanca con celdas altas, fuera de la foto. */}
+        <Section tone="void" padding="none" className="border-b border-line">
+          <ul className="grid grid-cols-3 divide-x divide-line">
+            {[
+              ["30–60", "días de entrega"],
+              ["USD 30k", "inversión mínima"],
+              ["150", "puntos de inspección"],
+            ].map(([n, l]) => (
+              <li key={l} className="px-3 py-8 first:pl-0 sm:px-10 sm:py-12">
+                <p className="whitespace-nowrap text-2xl font-medium tabular-nums tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">{n}</p>
+                <p className="mt-2 text-xs text-ink-3 sm:text-[15px]">{l}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
         {/* Un auto concreto antes que cualquier explicación: de qué se compone el costo. */}
         <EjemploReal />
 
         <MostSoughtVehiclesSection tone="void" destino="pagina" />
 
+        {/* Banda oscura sin foto: la Costa Verde es la portada de /comprar y no
+            se repite en otra página. */}
+        <Section tone="dark">
+          <SectionHeader eyebrow="Transparencia" title="Tres cosas que te decimos aunque nos cuesten la venta" />
+          <ol className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">
+            {HONESTIDAD.map((h) => (
+              <li key={h.title} className="border-t border-line-strong pt-5">
+                <h3 className="text-xl font-medium leading-snug text-ink">{h.title}</h3>
+                <p className="mt-3 text-[15px] leading-[1.6] text-ink-3">{h.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
         {/* Los cuatro pasos con foto, los mismos de la portada y de /como-funciona. */}
         <ImportBand />
 
-        <Section tone="void">
-          <SectionHeader eyebrow="Lo que permite la ley" title="Cuatro reglas deciden si tu auto puede entrar" description="Las revisamos antes de cotizar. Si no cumple, te lo decimos en la primera conversación." />
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {REGLAS.map((r) => (
-              <li key={r.title} className="flex items-start gap-4 bg-surface p-6">
-                <span className="icon-lux">
-                  <Icon name={r.icon} size={22} />
-                </span>
-                <span>
-                  <h3 className="text-base font-semibold text-ink">{r.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-3">{r.text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
         <Section tone="bg">
           <SectionHeader
-            eyebrow="Desde dónde importamos"
-            title="Estados Unidos primero, cualquier origen a pedido"
-            description="Importamos autos a Perú desde el país donde esté el modelo que quieres. Estados Unidos es el origen que más conviene en precio, oferta y arancel; los demás se evalúan caso por caso."
+            eyebrow="Lo que permite la ley"
+            title="Lo que permite la ley y desde dónde traemos"
+            description="Las revisamos antes de cotizar. Si no cumple, te lo decimos en la primera conversación."
           />
-          <ul className="mt-10 grid gap-4 lg:grid-cols-3">
-            {ORIGENES.map((o) => (
-              <li key={o.title} className="panel-lux flex items-start gap-4 p-6">
-                <span className="icon-lux">
-                  <Icon name={o.icon} size={22} />
-                </span>
-                <span>
-                  <h3 className="text-base font-semibold text-ink">{o.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-3">{o.text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        {/* Transparencia sobre foto: rompe la secuencia de tarjetas y le da peso a lo que decimos aunque cueste la venta. */}
-        <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
-          <Image
-            src="/images/lima/costa-verde-noche.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="-z-20 object-cover"
-          />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-void/85" />
-          <div className="container-lux">
-            <SectionHeader eyebrow="Transparencia" title="Tres cosas que te decimos aunque nos cuesten la venta" />
-            <ol className="mt-10 grid gap-4 lg:grid-cols-3">
-              {HONESTIDAD.map((h, i) => (
-                <li key={h.title} className="rounded-[22px] border border-line/80 bg-void/60 p-6 backdrop-blur">
-                  <span className="font-mono text-sm text-silver">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-lg font-semibold text-ink">{h.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-2">{h.text}</p>
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <ul className="divide-y divide-line self-start border-y border-line lg:col-span-7">
+              {REGLAS.map((r) => (
+                <li key={r.title} className="grid gap-2 py-5 sm:grid-cols-[16rem_1fr] sm:gap-8">
+                  <h3 className="flex items-center gap-3 text-lg font-medium leading-snug text-ink">
+                    <span className="icon-lux !h-10 !w-10 shrink-0">
+                      <Icon name={r.icon} size={18} />
+                    </span>
+                    {r.title}
+                  </h3>
+                  <p className="text-[15px] leading-[1.6] text-ink-3">{r.text}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <div className="lg:col-span-5">
+              <h3 className="text-xl font-medium leading-snug tracking-[-0.01em] text-ink">
+                Estados Unidos primero, cualquier origen a pedido
+              </h3>
+              <ul className="mt-6 divide-y divide-line border-y border-line">
+                {ORIGENES.map((o) => (
+                  <li key={o.title} className="flex gap-4 py-5">
+                    <span className="icon-lux !h-10 !w-10 shrink-0">
+                      <Icon name={o.icon} size={18} />
+                    </span>
+                    <div>
+                      <h4 className="text-lg font-medium leading-snug text-ink">{o.title}</h4>
+                      <p className="mt-2 text-[15px] leading-[1.6] text-ink-3">{o.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </section>
+        </Section>
 
-        <Section tone="bg">
+        <Section tone="void">
           <SectionHeader
             eyebrow="Preguntas frecuentes"
             title="Lo que más nos preguntan sobre importar a pedido"
             description="Respuestas cortas; el detalle está en las guías y en la calculadora."
           />
-          <div className="mt-10 divide-y divide-line panel-lux">
+          <div className="mt-10 divide-y divide-line border-y border-line">
             {PREGUNTAS.map((item) => (
-              <details key={item.pregunta} className="group px-5 sm:px-6">
+              <details key={item.pregunta} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
                   <h3 className="text-base font-medium">{item.pregunta}</h3>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:border-silver group-open:text-ink">
-                    <Icon name="close" size={16} className="rotate-45" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:text-ink">
+                    <Icon name="close" size={18} className="rotate-45" />
                   </span>
                 </summary>
                 <p className="pb-5 text-sm leading-relaxed text-ink-3">{item.respuesta}</p>
@@ -396,27 +391,48 @@ export default function ImportarPage() {
           </div>
         </Section>
 
-        <Section tone="void" padding="tight">
+        <Section tone="bg">
           <SectionHeader
             eyebrow="Por marca"
             title="Precios por marca en Perú"
             description="Cuánto cuesta cada modelo puesto en Lima, qué se ensambla en Estados Unidos y cuáles pagan ad valorem."
           />
-          <ul className="mt-8 flex flex-wrap gap-2">
-            {MARCAS_IMPORTABLES.map((m) => (
-              <li key={m.slug}>
-                <Link
-                  href={rutaMarca(m.nombre)}
-                  className="inline-flex rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
-                >
-                  {m.nombre} en Perú
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <ul className="grid gap-px self-start overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:col-span-7 lg:grid-cols-3 [&>li:last-child]:lg:col-span-3">
+              {MARCAS_IMPORTABLES.map((m) => {
+                const logo = findBrandLogo(m.nombre);
+                return (
+                  <li key={m.slug} className="bg-surface">
+                    <Link
+                      href={rutaMarca(m.nombre)}
+                      className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2"
+                    >
+                      {logo ? (
+                        <Image
+                          src={logo.src}
+                          alt=""
+                          width={56}
+                          height={28}
+                          className={`h-7 w-14 shrink-0 object-contain object-left ${LOGO_MODE_CLASS_CLARO[logo.mode]}`}
+                        />
+                      ) : (
+                        <span className="flex h-7 w-14 shrink-0 items-center justify-start text-[11px] font-bold uppercase leading-tight tracking-[0.08em] text-ink" aria-hidden>
+                          {m.nombre}
+                        </span>
+                      )}
+                      <span className="text-sm font-medium text-ink">{m.nombre}</span>
+                      <Icon name="chevronRight" size={14} className="ml-auto text-ink-4" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="lg:col-span-5">
+              <h3 className="text-xl font-medium text-ink">Guías</h3>
+              <GuiasDestacadas variante="lista" compacta />
+            </div>
+          </div>
         </Section>
-
-        <GuiasDestacadas tone="bg" />
 
         <Section tone="void" padding="tight">
           <CtaBand />

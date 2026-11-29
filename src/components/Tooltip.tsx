@@ -87,7 +87,7 @@ export function Tooltip({
         <div
           aria-hidden="true"
           className={cn(
-            "absolute z-20 w-56 max-w-[calc(100vw-2rem)] rounded-lux-lg border border-line-strong bg-surface-2 p-4 text-left shadow-2xl backdrop-blur sm:w-64",
+            "absolute z-20 w-56 max-w-[calc(100vw-2rem)] rounded-2xl border border-line-strong bg-surface-2 p-4 text-left shadow-2xl backdrop-blur sm:w-64",
             placement === "top" ? "bottom-full mb-3" : "top-full mt-3",
           )}
         >

@@ -9,7 +9,6 @@ import { CalculatorTeaser } from "@/components/home/CalculatorTeaser";
 import { ConsignmentBand } from "@/components/home/ConsignmentBand";
 import { HeroShowroom } from "@/components/home/HeroShowroom";
 import { ImportBand } from "@/components/home/ImportBand";
-import { ScanBand } from "@/components/home/ScanBand";
 import { StockSection } from "@/components/home/StockSection";
 import { currentYearInLima } from "@/core/pricing/pricingConfig";
 import { cotizarEjemplo, tienePaginaPropia } from "@/lib/importExamples/modelo";
@@ -31,7 +30,7 @@ export const revalidate = 3600;
  *      resuelto. La calculadora completa vive en /calculadora: en la portada
  *      la pesaba demasiado (12,000 px en móvil) y escondía el stock.
  *   5. Cómo importamos (cuatro pasos con foto).
- *   6. Consignación (foto) y, pegada debajo, la franja del escaneo pre-compra:
+ *   6. Consignación (foto) y, dentro del mismo bloque, el enlace al escaneo pre-compra:
  *      es el enlace interno a /escaneo, que no está en la barra de navegación.
  *   7. Marcas, FAQ corto y contacto.
  */
@@ -73,14 +72,9 @@ export default async function Home() {
         <ScrollAnimation>
           <ConsignmentBand />
         </ScrollAnimation>
+        <BrandsMarquee />
         <ScrollAnimation>
-          <ScanBand />
-        </ScrollAnimation>
-        <div className="pt-16 sm:pt-20 lg:pt-28">
-          <BrandsMarquee />
-        </div>
-        <ScrollAnimation>
-          <FAQSection limite={4} />
+          <FAQSection limite={4} tone="bg" />
         </ScrollAnimation>
         <ScrollAnimation>
           <ContactSection />

@@ -22,6 +22,10 @@ import type { SimulationPreset } from "@/data/trendingVehicles";
 import { LUXCARS_CONFIG, type VehicleTypeId } from "@/lib/config";
 import { GA_EVENTS, trackEvent } from "@/lib/analytics";
 import { evaluateQuote } from "@/lib/cotizacion";
+import { rutaCalculadora } from "@/lib/importExamples/modelo";
+
+/** Ejemplo que precarga el estado vacío del resultado: el pedido más recurrente. */
+const EJEMPLO_ID = "ford-bronco-raptor";
 import {
   SHARED_QUOTE_PARAM,
   decodeSharedQuote,
@@ -34,6 +38,7 @@ import {
   buildIncompleteCalculatorWhatsappLink,
   buildWhatsappLink,
 } from "@/lib/whatsapp";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import {
@@ -98,8 +103,8 @@ type FormState = {
 };
 
 const CONDITION_OPTIONS: { id: VehicleCondition; label: string; hint: string }[] = [
-  { id: "nuevo", label: "Nuevo", hint: "Sin matricular en EE.UU." },
-  { id: "usado", label: "Usado", hint: "Ya matriculado en EE.UU." },
+  { id: "nuevo", label: "Nuevo", hint: "Sin matricular" },
+  { id: "usado", label: "Usado", hint: "Ya matriculado" },
 ];
 
 /**
@@ -296,7 +301,7 @@ export function CalculatorSection({
    * "/calculadora" en su página propia. Al limpiar un cálculo que llegó por la
    * URL se vuelve a ESTA ruta, no siempre a la portada.
    */
-  basePath?: string;
+  basePath?: "/" | "/calculadora";
   titulo?: ReactNode;
   /** `h1` solo en /calculadora, donde este título es el de la página. */
   tituloComo?: "h1" | "h2";
@@ -609,26 +614,45 @@ export function CalculatorSection({
   ];
 
   return (
-    <Section id="calculator" tone={tituloComo === "h1" ? "void" : "surface"}>
+    <Section
+      id="calculator"
+      tone={tituloComo === "h1" ? "bg" : "surface"}
+      padding={tituloComo === "h1" ? "none" : "normal"}
+      className={tituloComo === "h1" ? "pt-6 pb-14 sm:pt-8 sm:pb-16 lg:pb-20" : undefined}
+    >
       <Suspense fallback={null}>
         <UrlPresetReader onPreset={setUrlPreset} />
       </Suspense>
-      <SectionHeader
-        eyebrow="Calculadora pública"
-        title={titulo}
-        as={tituloComo}
-        description="Cuatro datos y ves el costo puesto en Lima al instante, con tributos SUNAT, flete, seguro y honorarios. Sin dejar tu correo."
-        align="center"
-      />
-      {bajoTitulo}
+      {tituloComo === "h1" ? (
+        /* Página-herramienta: titular serif de una línea, subtítulo corto y la
+           tira de confianza a la derecha. Sin etiqueta ni aire de portada: la
+           herramienta tiene que entrar entera en la primera pantalla. */
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div className="min-w-0">
+            <h1 className="display-serif text-3xl leading-[1.05] text-ink sm:text-4xl lg:text-[2.5rem]">{titulo}</h1>
+            <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink-2">
+              Cuatro datos y ves el costo puesto en Lima, con tributos SUNAT, flete, seguro y honorarios. Sin dejar tu correo.
+            </p>
+          </div>
+          {bajoTitulo}
+        </div>
+      ) : (
+        <SectionHeader
+          eyebrow="Calculadora pública"
+          title={titulo}
+          description="Cuatro datos y ves el costo puesto en Lima al instante, con tributos SUNAT, flete, seguro y honorarios. Sin dejar tu correo."
+          action={bajoTitulo}
+        />
+      )}
 
-      <div className="mx-auto mt-10 grid max-w-6xl gap-6 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-8">
+      <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
         {/* ======================= Formulario ======================= */}
+        <div className="lg:col-span-8">
         <form
           noValidate
           onSubmit={(event) => event.preventDefault()}
           aria-label="Datos del vehículo a importar"
-          className="panel-lux p-5 sm:p-8 lg:col-span-7"
+          className="panel-lux p-5 sm:p-6"
         >
           {/* 1 · Condición */}
           <Step n={1} title="¿Nuevo o usado?" tooltip="El ISC que cobra SUNAT no es el mismo para un vehículo nuevo que para uno usado, y los usados tienen tope de antigüedad.">
@@ -647,7 +671,9 @@ export function CalculatorSection({
 
           {/* 2 · Motor */}
           <Step n={2} title="Motor" tooltip="El tipo de motor define el porcentaje de ISC que aplica SUNAT.">
-            <div role="group" aria-label="Tipo de motor" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {/* Tres columnas también en teléfono: tres tarjetas apiladas eran
+                240 px; en fila, una sola altura. */}
+            <div role="group" aria-label="Tipo de motor" className="grid grid-cols-3 gap-2 sm:gap-3">
               {MOTOR_OPTIONS.map((option) => {
                 const representative = VEHICLE_CATEGORIES.find((c) => c.id === option.categories[0]);
                 const rate = representative
@@ -740,7 +766,6 @@ export function CalculatorSection({
                     onChange={handlePrice}
                     onPaste={handlePricePaste}
                     onBlur={() => setPriceTouched(true)}
-                    placeholder="65,000"
                     inputMode="numeric"
                     autoComplete="off"
                     aria-invalid={priceTooLow || undefined}
@@ -779,29 +804,30 @@ export function CalculatorSection({
               ))}
             </div>
           </Step>
-
-          <p className="mt-8 border-t border-line pt-5 text-sm leading-relaxed text-ink-3">
-            ¿Todavía no tienes el auto o el precio?{" "}
-            <a
-              href={adviceLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ga-cta="calculadora_asesoria_whatsapp"
-              className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
-            >
-              Pide asesoría por WhatsApp
-            </a>{" "}
-            y lo buscamos contigo.
-          </p>
         </form>
+        <p className="mt-4 px-1 text-[13px] leading-relaxed text-ink-4">
+          ¿Todavía no tienes el auto o el precio?{" "}
+          <a
+            href={adviceLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-cta="calculadora_asesoria_whatsapp"
+            className="font-medium text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+          >
+            Pide asesoría por WhatsApp
+          </a>{" "}
+          y lo buscamos contigo.
+        </p>
+        </div>
 
         {/* ======================= Resultado ======================= */}
         <div
           id={RESULT_ID}
           ref={resultRef}
-          className="scroll-mt-[calc(var(--lux-nav-h)+1rem)] lg:sticky lg:top-[calc(var(--lux-nav-h)+1.5rem)] lg:col-span-5"
+          className="scroll-mt-[calc(var(--lux-nav-h)+1rem)] lg:sticky lg:top-[calc(var(--lux-nav-h)+1.5rem)] lg:col-span-4"
         >
           <ResultPanel
+            ejemploHref={rutaCalculadora(EJEMPLO_ID, basePath)}
             evaluation={evaluation}
             estimate={estimate}
             originInfo={originInfo}
@@ -832,7 +858,7 @@ export function CalculatorSection({
             type="button"
             tabIndex={estimate && !resultInView ? 0 : -1}
             onClick={scrollToResult}
-            className="pointer-events-auto mx-auto flex w-full max-w-md items-center justify-between gap-4 rounded-full border border-line-strong bg-void/90 py-3 pl-5 pr-2 text-left shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            className="pointer-events-auto mx-auto flex w-full max-w-md items-center justify-between gap-4 rounded-full border border-line-strong bg-void/90 py-3 pl-5 pr-2 text-left shadow-[0_12px_40px_rgba(17,17,20,0.15)] backdrop-blur-xl"
           >
             <span className="min-w-0">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-4">
@@ -856,6 +882,8 @@ export function CalculatorSection({
 /* --- Panel de resultado ---------------------------------------------------- */
 
 type ResultPanelProps = {
+  /** Enlace que precarga un ejemplo real; se muestra mientras falten datos. */
+  ejemploHref: string;
   evaluation: Evaluation;
   estimate: PremiumImportQuote | null;
   originInfo: OriginInference | null;
@@ -886,15 +914,16 @@ function ResultPanel({
   isGeneratingPDF,
   pdfError,
   onReset,
+  ejemploHref,
 }: ResultPanelProps) {
   if (!estimate || !originInfo) {
     const blocked = evaluation.kind === "blocked";
     return (
-      <div className="glow-lux rounded-[22px] border border-line p-6 sm:p-8" aria-live="polite">
+      <div className="on-dark rounded-2xl bg-[#0a0a0b] p-6 text-white shadow-[0_32px_64px_-32px_rgba(17,17,20,0.5)]" aria-live="polite">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-4">
           Puesto en Lima, con placas
         </p>
-        <p className="mt-2 text-[2.5rem] font-semibold leading-none tracking-tight text-ink-4/60 sm:text-5xl">
+        <p className="mt-2 text-[2.5rem] font-medium leading-none tracking-[-0.02em] text-ink-4/60 sm:text-5xl">
           USD —
         </p>
         {blocked ? (
@@ -924,6 +953,18 @@ function ResultPanel({
             </li>
           ))}
         </ul>
+        {!blocked ? (
+          <p className="mt-6 border-t border-white/10 pt-5 text-sm leading-relaxed text-ink-3">
+            ¿Quieres verlo con un caso real?{" "}
+            <Link
+              href={ejemploHref}
+              scroll={false}
+              className="font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
+            >
+              Cargar el Ford Bronco Raptor 2026
+            </Link>
+          </p>
+        ) : null}
         {blocked ? (
           <Button href={adviceLink} variant="whatsapp" size="lg" className="mt-6 w-full" data-ga-cta="calculadora_bloqueada_whatsapp">
             Consultar por WhatsApp
@@ -944,7 +985,7 @@ function ResultPanel({
     (originInfo.mayQualifyWithCertificate || estimate.adValoremRate === 0);
 
   return (
-    <div className="glow-lux rounded-[22px] border border-line p-6 sm:p-8">
+    <div className="on-dark rounded-2xl bg-[#0a0a0b] p-6 text-white shadow-[0_32px_64px_-32px_rgba(17,17,20,0.5)]">
       {/* Total */}
       <div aria-live="polite" aria-atomic="true">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-4">
@@ -964,7 +1005,7 @@ function ResultPanel({
       </div>
 
       {/* Efectivo */}
-      <div className="mt-6 rounded-2xl border border-line bg-void/40 p-4">
+      <div className="mt-6 rounded-2xl border border-line bg-surface-2/60 p-4">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-4">
           Efectivo el día del despacho
         </p>
@@ -1066,15 +1107,17 @@ function Step({
   n,
   title,
   tooltip,
+  className,
   children,
 }: {
   n: number;
   title: string;
   tooltip?: string;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <fieldset className={cn(n > 1 && "mt-8")}>
+    <fieldset className={cn(n > 1 && "mt-6", className)}>
       <legend className="flex items-center gap-2.5 text-sm font-semibold text-ink">
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-3 text-[11px] font-semibold tabular-nums text-silver-bright">
           {n}
@@ -1082,7 +1125,7 @@ function Step({
         {title}
         {tooltip ? <Tooltip content={tooltip} /> : null}
       </legend>
-      <div className="mt-3">{children}</div>
+      <div className="mt-2.5">{children}</div>
     </fieldset>
   );
 }
@@ -1110,15 +1153,15 @@ function Choice({
       title={tooltip}
       onClick={onClick}
       className={cn(
-        "relative min-h-[4.25rem] rounded-2xl border px-4 py-3 text-left transition-colors",
+        "relative min-h-[3.5rem] rounded-xl border px-3.5 py-2.5 text-left transition-colors",
         on
-          ? "border-silver bg-surface-3 text-ink shadow-[inset_0_0_0_1px_rgba(192,192,192,0.35)]"
+          ? "border-silver bg-surface-3 text-ink shadow-[inset_0_0_0_1px_rgba(17,17,20,0.25)]"
           : "border-line bg-surface text-ink-3 hover:border-line-strong hover:text-ink",
         disabled && "cursor-not-allowed opacity-40 hover:border-line hover:text-ink-3",
       )}
     >
       {on ? (
-        <Icon name="check" size={14} className="absolute right-3 top-3 text-silver-bright" />
+        <Icon name="check" size={14} className="absolute right-2.5 top-2.5 text-silver-bright" />
       ) : null}
       <span className="block pr-5 text-sm font-semibold text-ink">{title}</span>
       <span className="mt-0.5 block text-xs text-ink-4">{hint}</span>

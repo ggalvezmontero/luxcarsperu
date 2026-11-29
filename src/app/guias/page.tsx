@@ -47,15 +47,14 @@ export default function GuiasPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         <Section tone="bg">
           <div className="max-w-3xl">
-            <p className="eyebrow">Guías de importación</p>
-            <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
+            <h1 className="text-balance display-serif text-5xl leading-[1.0] text-ink sm:text-6xl lg:text-[5.25rem]">
               {TITLE}
             </h1>
-            <p className="mt-4 text-pretty text-base leading-relaxed text-ink-2 sm:text-lg">
+            <p className="mt-6 text-pretty text-[17px] leading-[1.65] text-ink-2">
               Lo que hay que saber sobre la importación de autos a Perú antes de traer uno de Estados Unidos: cuánto cuesta de verdad, qué se puede importar y qué impuestos se pagan. Todas las cifras salen del mismo motor que la calculadora.
             </p>
             <p className="mt-3 text-pretty text-base leading-relaxed text-ink-2">
@@ -75,19 +74,17 @@ export default function GuiasPage() {
             </Button>
           </div>
 
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-12 divide-y divide-line border-y border-line">
             {GUIAS.map((g) => (
               <li key={g.slug}>
                 <Link
                   href={rutaGuia(g.slug)}
-                  className="group flex h-full flex-col justify-between gap-6 panel-lux p-6 transition-colors hover:border-line-strong sm:p-7"
+                  className="group grid gap-3 py-6 sm:grid-cols-12 sm:items-start sm:gap-8"
                 >
-                  <span>
-                    <h2 className="text-xl font-semibold leading-snug tracking-tight text-ink">{tituloGuia(g, anio)}</h2>
-                    <span className="mt-3 block text-sm leading-relaxed text-ink-3">{g.descripcion}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-silver transition-colors group-hover:text-ink">
-                    Leer la guía
+                  <h2 className="text-xl font-medium leading-snug tracking-[-0.01em] text-ink sm:col-span-5">{tituloGuia(g, anio)}</h2>
+                  <span className="text-base leading-relaxed text-ink-2 sm:col-span-6">{g.descripcion}</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 transition-colors group-hover:text-ink sm:col-span-1 sm:justify-self-end">
+                    <span className="sm:sr-only">Leer la guía</span>
                     <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>

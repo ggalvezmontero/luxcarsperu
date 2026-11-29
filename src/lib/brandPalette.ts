@@ -1,6 +1,11 @@
 /* -----------------------------------------------------------------------------
  * Paleta de marca para contextos que NO pueden leer CSS.
  *
+ * LA UI PASO A TEMA CLARO EL 2026-11-28. Esta paleta describe la IDENTIDAD
+ * (oscura) para OG y PDF, NO la interfaz: sus valores no cambian. Su
+ * equivalente en CSS es el bloque `@utility on-dark` de globals.css (los
+ * tokens de `@theme` ahora son los del tema claro).
+ *
  * La fuente de verdad del sistema de diseno es src/app/globals.css y en la UI
  * los colores se usan SOLO por token (bg-surface, text-silver, border-line...).
  * Escribir un hex dentro de un componente esta prohibido.

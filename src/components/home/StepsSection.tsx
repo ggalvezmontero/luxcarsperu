@@ -1,5 +1,5 @@
 import { Button } from "../Button";
-import { Icon, type IconName } from "../ui/Icon";
+import { type IconName } from "../ui/Icon";
 import { Section, SectionHeader } from "../ui/Section";
 
 export type Step = { icon: IconName; title: string; text: string };
@@ -13,22 +13,14 @@ export const IMPORT_STEPS: Step[] = [
 
 export function StepsRow({ steps }: { steps: Step[] }) {
   return (
-    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s, i) => (
-        <li
-          key={s.title}
-          className="relative panel-lux p-6"
-        >
-          <div className="flex items-center justify-between">
-            <span className="icon-lux">
-              <Icon name={s.icon} size={24} />
-            </span>
-            <span className="text-sm font-semibold tabular-nums text-ink-4">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-          </div>
-          <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{s.text}</p>
+        <li key={s.title} className="border-t border-line pt-4">
+          <h3 className="text-lg font-semibold text-ink">
+            <span className="mr-2 tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+            {s.title}
+          </h3>
+          <p className="mt-1.5 text-base leading-relaxed text-ink-2">{s.text}</p>
         </li>
       ))}
     </ol>
@@ -45,7 +37,6 @@ export function StepsSection() {
         action={
           <Button href="/como-funciona" variant="secondary">
             Ver el proceso completo
-            <Icon name="arrowRight" size={16} />
           </Button>
         }
       />

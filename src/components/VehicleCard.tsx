@@ -3,9 +3,10 @@ import {
   CONSIGNMENT_LABEL,
   STATUS_LABEL,
   isConsignment,
+  nombreMarca,
   type StockVehicle,
 } from "@/lib/stockLabels";
-import { findBrandLogo, LOGO_MODE_CLASS, type LogoMode } from "@/lib/brandLogos";
+import { findBrandLogo, LOGO_MODE_CLASS_CLARO, type LogoMode } from "@/lib/brandLogos";
 import { formatCurrency, formatNumber } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,8 +21,10 @@ const STATUS_TONE = {
 } as const;
 
 /**
- * Tarjeta de vehículo, estándar de la industria: foto 4:3, estado, título,
- * tres especificaciones con icono, precio y una sola acción.
+ * Tarjeta de vehículo (dirección v2): foto 4:3 sin borde ni sombra y debajo
+ * tres líneas: nombre, datos y precio. Toda la tarjeta es el enlace; el hover
+ * aclara la foto. La etiqueta sobre la foto solo aparece cuando el estado NO
+ * es "disponible".
  */
 export function VehicleCard({
   vehicle,
@@ -34,6 +37,8 @@ export function VehicleCard({
   const sold = vehicle.status === "vendido";
   const cover = vehicle.coverPhoto?.url ?? vehicle.photos[0]?.url ?? null;
   const logo = findBrandLogo(vehicle.brand);
+  const marca = nombreMarca(vehicle.brand);
+  const nombre = [marca, vehicle.model, vehicle.trim].filter(Boolean).join(" ");
 
   return (
     <article
@@ -43,11 +48,9 @@ export function VehicleCard({
       data-ga-vehicle-brand={vehicle.brand}
       data-ga-vehicle-model={vehicle.model}
       data-ga-vehicle-status={vehicle.status}
-      className={`group relative flex flex-col overflow-hidden panel-lux transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--lux-shadow)] ${
-        sold ? "opacity-60" : ""
-      }`}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(17,17,20,0.28)] ${sold ? "opacity-60" : ""}`}
     >
-      <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-surface-2">
+      <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
         {cover ? (
           <Image
             src={cover}
@@ -55,41 +58,33 @@ export function VehicleCard({
             fill
             priority={priority}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            /* Zoom leve desde arriba del centro: recorta el sello "EN VENTA"
+               que viene impreso en la esquina inferior de las fotos. */
+            className="scale-[1.12] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.16]"
           />
         ) : (
           <VehiclePlaceholder brand={vehicle.brand} logo={logo} />
         )}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          {/* Fondo oscuro también en el estado: sobre una foto clara el verde
-              sin fondo no se leía. */}
+        <div className="absolute left-3 top-3">
           <Badge tone={STATUS_TONE[vehicle.status]} dot onPhoto>
             {STATUS_LABEL[vehicle.status]}
           </Badge>
-          {isConsignment(vehicle) ? (
-            <Badge tone="silver" onPhoto>{CONSIGNMENT_LABEL}</Badge>
-          ) : null}
         </div>
         {vehicle.photos.length > 1 ? (
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-void/70 px-2.5 py-1 text-[11px] font-medium text-silver-bright backdrop-blur">
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
             <Icon name="images" size={14} />
             {vehicle.photos.length}
           </span>
         ) : null}
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-4">
-          {vehicle.brand}
-        </p>
-        <h3 className="mt-1 text-lg font-semibold leading-snug text-ink">
+        <h3 className="text-lg font-medium leading-snug tracking-[-0.01em] text-ink">
           <Link href={href} className="after:absolute after:inset-0">
-            {vehicle.model}
-            {vehicle.trim ? <span className="text-ink-3"> {vehicle.trim}</span> : null}
+            {nombre}
           </Link>
         </h3>
-
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-ink-2">
+        <ul className="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-sm text-ink-3">
           <li className="inline-flex items-center gap-1.5">
             <Icon name="calendar" size={15} className="text-ink-4" />
             {vehicle.year}
@@ -102,19 +97,22 @@ export function VehicleCard({
             <Icon name="fuel" size={15} className="text-ink-4" />
             {CATEGORY_LABEL[vehicle.category]}
           </li>
+          {isConsignment(vehicle) ? (
+            <li className="inline-flex items-center gap-1.5">
+              <Icon name="tag" size={15} className="text-ink-4" />
+              {CONSIGNMENT_LABEL}
+            </li>
+          ) : null}
         </ul>
-
-        <div className="mt-5 flex items-end justify-between gap-3 border-t border-line pt-4">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.12em] text-ink-4">Precio</p>
-            <p className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight text-ink">
-              {vehicle.price !== null
-                ? formatCurrency(vehicle.price, "en-US", vehicle.currency)
-                : "A consultar"}
-            </p>
-          </div>
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink-2 transition-colors group-hover:border-silver group-hover:bg-ink group-hover:text-void">
-            <Icon name="arrowRight" size={18} />
+        <div className="mt-5 flex items-end justify-between gap-4 border-t border-line pt-4">
+          <p className="text-xl font-semibold tabular-nums tracking-tight text-ink">
+            {vehicle.price !== null
+              ? formatCurrency(vehicle.price, "en-US", vehicle.currency)
+              : "A consultar"}
+          </p>
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-ink-3 transition-colors group-hover:text-ink">
+            Ver ficha
+            <Icon name="arrowRight" size={14} className="transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </div>
@@ -136,7 +134,7 @@ export function VehiclePlaceholder({
   large?: boolean;
 }) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(70%_60%_at_50%_40%,#2a2a2f_0%,#121214_100%)]">
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(70%_60%_at_50%_40%,#ffffff_0%,#e9e9ec_100%)]">
       {logo ? (
         <Image
           src={logo.src}
@@ -144,12 +142,12 @@ export function VehiclePlaceholder({
           width={160}
           height={90}
           unoptimized
-          className={`${large ? "h-14 sm:h-20" : "h-9 sm:h-11"} w-auto max-w-[60%] object-contain opacity-80 ${LOGO_MODE_CLASS[logo.mode]}`}
+          className={`${large ? "h-14 sm:h-20" : "h-9 sm:h-11"} w-auto max-w-[60%] object-contain opacity-80 ${LOGO_MODE_CLASS_CLARO[logo.mode]}`}
         />
       ) : (
         <span className={`${large ? "text-4xl sm:text-5xl" : "text-2xl"} font-semibold uppercase tracking-[0.2em] text-ink-3`}>{brand}</span>
       )}
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-void/50 px-3 py-1 text-[11px] font-medium text-ink-3">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium text-ink-3">
         <Icon name="camera" size={14} />
         Fotos por WhatsApp
       </span>

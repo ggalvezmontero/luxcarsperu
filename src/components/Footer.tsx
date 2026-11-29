@@ -61,7 +61,7 @@ const REDES: { id: keyof typeof LUXCARS_CONFIG.social; nombre: string; path: str
 export function Footer() {
   const { contact, legalName, ruc, social } = LUXCARS_CONFIG;
   return (
-    <footer className="lux-glow-top w-full border-t border-white/[0.06] bg-void">
+    <footer className="on-dark w-full border-t border-white/[0.06] bg-[#050505]">
       <div className="container-lux py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -95,7 +95,7 @@ export function Footer() {
               </li>
             </ul>
             {/* Redes oficiales: las mismas URLs que el `sameAs` del JSON-LD. */}
-            <ul className="mt-6 flex items-center gap-3" aria-label="Redes sociales">
+            <ul className="mt-5 -ml-2.5 flex items-center gap-1" aria-label="Redes sociales">
               {REDES.map((red) => (
                 <li key={red.nombre}>
                   <a
@@ -104,7 +104,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`${LUXCARS_CONFIG.brandName} en ${red.nombre}`}
                     data-ga-cta={`footer_${red.id}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink-3 transition-colors hover:border-silver hover:text-ink"
+                    className="flex h-10 w-10 items-center justify-center text-ink-3 transition-colors hover:text-ink"
                   >
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                       <path d={red.path} />

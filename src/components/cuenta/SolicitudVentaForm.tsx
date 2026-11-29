@@ -249,7 +249,7 @@ export function SolicitudVentaForm() {
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--lux-nav-h)+1.5rem)]">
             <p className="eyebrow">Consignación sin exclusividad</p>
-            <h1 className="mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl">
+            <h1 className="mt-3 text-balance text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-4xl">
               Registra tu auto
             </h1>
             <p className="mt-4 text-pretty text-base leading-relaxed text-ink-2">
@@ -293,7 +293,7 @@ export function SolicitudVentaForm() {
           onSubmit={onSubmit}
           noValidate
           aria-label="Datos del auto que quieres vender"
-          className="rounded-[22px] border border-line bg-surface p-5 sm:p-8 lg:col-span-8"
+          className="rounded-2xl border border-line bg-surface p-5 sm:p-8 lg:col-span-8"
         >
           {/* 1 · El auto */}
           <Step n={1} title="Tu auto">
@@ -361,7 +361,7 @@ export function SolicitudVentaForm() {
                       clear("mileage");
                     }}
                     aria-invalid={Boolean(errors.mileage) || undefined}
-                    placeholder="48,000"
+                    
                     className="field-lux pr-12 tabular-nums"
                   />
                   <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-ink-4">km</span>
@@ -396,7 +396,7 @@ export function SolicitudVentaForm() {
                       className={cn(
                         "relative rounded-2xl border px-4 py-3 text-left transition-colors",
                         on
-                          ? "border-silver bg-surface-3 shadow-[inset_0_0_0_1px_rgba(192,192,192,0.35)]"
+                          ? "border-silver bg-surface-3 shadow-[inset_0_0_0_1px_rgba(17,17,20,0.25)]"
                           : "border-line bg-bg hover:border-line-strong",
                       )}
                     >
@@ -471,7 +471,7 @@ export function SolicitudVentaForm() {
                       clear("price");
                     }}
                     aria-invalid={Boolean(errors.price) || undefined}
-                    placeholder="59,900"
+                    
                     className="field-lux min-w-0 tabular-nums"
                   />
                 </div>
@@ -521,7 +521,7 @@ export function SolicitudVentaForm() {
                       onClick={() => quitarFoto(foto.clave)}
                       disabled={submitting}
                       aria-label={`Quitar la foto ${i + 1}`}
-                      className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-void/80 text-ink backdrop-blur transition-colors hover:bg-void disabled:opacity-50"
+                      className="on-dark absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-void/80 text-ink backdrop-blur transition-colors hover:bg-void disabled:opacity-50"
                     >
                       <Icon name="close" size={14} />
                     </button>
@@ -607,7 +607,7 @@ function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       className={cn(
         "min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors",
         on
-          ? "border-silver bg-surface-3 text-ink shadow-[inset_0_0_0_1px_rgba(192,192,192,0.35)]"
+          ? "border-silver bg-surface-3 text-ink shadow-[inset_0_0_0_1px_rgba(17,17,20,0.25)]"
           : "border-line bg-bg text-ink-3 hover:border-line-strong hover:text-ink",
       )}
     >

@@ -1,5 +1,5 @@
 import { Button } from "@/components/Button";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { LUXCARS_CONFIG } from "@/lib/config";
 
@@ -13,19 +13,16 @@ import { LUXCARS_CONFIG } from "@/lib/config";
  * mano, para que el pie, el FAQ y esta sección digan lo mismo.
  */
 
-const PASOS: { icon: IconName; title: string; text: string }[] = [
+const PASOS: { title: string; text: string }[] = [
   {
-    icon: "search",
     title: "Nos dices qué buscas",
     text: "Modelo, año, presupuesto y qué no negocias. Con eso salimos a buscar en dealers, particulares y consignaciones de Lima.",
   },
   {
-    icon: "scan",
     title: "Lo verificamos antes de que pagues",
     text: "Escaneo pre-compra con escáner profesional, VIN contra la base pública de EE.UU., cargas registrales y papeles. Si no pasa, seguimos buscando.",
   },
   {
-    icon: "handshake",
     title: "Negociamos y cerramos contigo",
     text: "Te acompañamos en el precio, la transferencia notarial y la entrega. El informe verificado queda contigo.",
   },
@@ -40,37 +37,32 @@ export function BusquedaLocalSection() {
   const whatsapp = `https://wa.me/${LUXCARS_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
 
   return (
-    <Section tone="void" padding="normal" id="busqueda-local">
+    <Section tone="dark" padding="normal" id="busqueda-local">
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
         <div>
-          <p className="eyebrow">Búsqueda y verificación en Lima</p>
-          <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+          <h2 className="max-w-2xl text-balance display-serif text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-[3.5rem]">
             ¿Lo quieres ya y no está en nuestro stock? Lo buscamos en Lima y lo verificamos.
           </h2>
-          <p className="mt-4 max-w-xl text-pretty text-base text-ink-2 sm:text-lg">
+          <p className="mt-5 max-w-xl text-pretty text-[17px] leading-[1.65] text-ink-2">
             Para quien no quiere esperar una importación. Buscamos la unidad en el mercado peruano, la escaneamos
             y revisamos sus papeles antes de que pongas un sol.
           </p>
-          <ol className="mt-8 space-y-5">
+          <ol className="mt-8 divide-y divide-line border-y border-line">
             {PASOS.map((paso, i) => (
-              <li key={paso.title} className="flex gap-4">
-                <span className="icon-lux">
-                  <Icon name={paso.icon} size={22} />
-                </span>
-                <span>
-                  <span className="block text-base font-semibold text-ink">
-                    {i + 1}. {paso.title}
-                  </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-ink-3">{paso.text}</span>
-                </span>
+              <li key={paso.title} className="py-5">
+                <h3 className="text-xl font-medium text-ink">
+                  <span className="mr-2 tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+                  {paso.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.6] text-ink-3">{paso.text}</p>
               </li>
             ))}
           </ol>
         </div>
 
         <div className="panel-lux p-6 sm:p-8">
-          <p className="text-sm font-semibold uppercase tracking-wide text-ink-3">Honorario</p>
-          <p className="mt-2 text-3xl font-semibold text-ink">
+          <p className="text-sm text-ink-3">Honorario</p>
+          <p className="mt-2 text-3xl font-medium text-ink">
             {usd(localSearch.feeFromUsd)} a {usd(localSearch.feeToUsd)}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-ink-3">
@@ -89,7 +81,7 @@ export function BusquedaLocalSection() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
             <Button href={whatsapp} variant="whatsapp" data-ga-cta="comprar_busqueda_local_whatsapp">
               Dime qué buscas
             </Button>

@@ -6,42 +6,44 @@
 @source not "./favicon.ico";
 
 /* ===========================================================================
-   SISTEMA DE DISEÑO LUX | CARS — "showroom nocturno"
+   SISTEMA DE DISEÑO LUX | CARS — "showroom de día" (tema claro, 2026-11-28)
    ---------------------------------------------------------------------------
    Paleta del brand kit: Negro #050505 · Blanco · Plata #C0C0C0 · Oro #D4AF37.
-   La plata es el acento dominante; el oro se reserva para un CTA por pantalla.
+   Los tokens de `@theme` son el tema CLARO. Las portadas con foto y velo
+   oscuro llevan la utilidad `on-dark`, que re-declara los tokens oscuros en su
+   ámbito (la paleta oscura original vive ahí y en brandPalette.ts).
    Todos los grises de texto cumplen WCAG AA sobre `surface-3` (peor caso).
    =========================================================================== */
 
 :root {
-  --lux-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
-  --lux-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --lux-shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.6);
+  --lux-shadow-sm: 0 1px 2px rgba(17, 17, 20, 0.08);
+  --lux-shadow: 0 12px 32px rgba(17, 17, 20, 0.12), 0 1px 2px rgba(17, 17, 20, 0.06);
+  --lux-shadow-lg: 0 32px 80px rgba(17, 17, 20, 0.18);
   --lux-nav-h: 76px;
 }
 
 @theme {
   /* Fondos */
-  --color-void: #050505;
-  --color-bg: #0a0a0b;
-  --color-surface: #121214;
-  --color-surface-2: #1a1a1d;
-  --color-surface-3: #232327;
+  --color-void: #ffffff;
+  --color-bg: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #efeff1;
+  --color-surface-3: #e6e6e9;
 
   /* Líneas */
-  --color-line: #2c2c31;
-  --color-line-strong: #6d6d72;
+  --color-line: #e3e3e6;
+  --color-line-strong: #9d9da6;
 
   /* Texto */
-  --color-ink: #ffffff;
-  --color-ink-2: #b8b8be;
-  --color-ink-3: #9e9ea6;
-  --color-ink-4: #898991;
+  --color-ink: #111114;
+  --color-ink-2: #45454c;
+  --color-ink-3: #4f4f57;
+  --color-ink-4: #66666f;
 
   /* Plata */
-  --color-silver: #c0c0c0;
-  --color-silver-bright: #e8e8ec;
-  --color-silver-dim: #8a8a92;
+  --color-silver: #3a3a41;
+  --color-silver-bright: #2a2a30;
+  --color-silver-dim: #7c7c86;
 
   /* Oro */
   --color-gold: #d4af37;
@@ -49,15 +51,15 @@
   --color-gold-dim: #9a761f;
 
   /* Semánticos */
-  --color-ok: #4ade80;
-  --color-warn: #fbbf24;
-  --color-danger: #f87171;
-  --color-info: #7dd3fc;
+  --color-ok: #15803d;
+  --color-warn: #b45309;
+  --color-danger: #b91c1c;
+  --color-info: #0369a1;
   --color-whatsapp: #25d366;
 
   --radius-lux: 14px;
-  --radius-lux-lg: 22px;
-  --radius-lux-xl: 32px;
+  --radius-lux-lg: 16px;
+  --radius-lux-xl: 20px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -77,7 +79,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
   scroll-padding-top: calc(var(--lux-nav-h) + 16px);
 }
 
@@ -93,12 +95,12 @@ body {
 
 
 ::selection {
-  background: var(--color-silver);
+  background: var(--color-ink);
   color: var(--color-void);
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-silver-bright);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -120,7 +122,7 @@ body {
 select:not([multiple]) {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5' stroke='%23C0C0C0' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5' stroke='%236B6B74' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.8em center;
   background-size: 1.25em 1.25em;
@@ -157,19 +159,7 @@ select:not([multiple]) optgroup {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-silver);
-  /* Filete editorial antes de la etiqueta: ancla la jerarquía sin un icono. */
-  &::before {
-    content: "";
-    display: none;
-    width: 1.25rem;
-    height: 1px;
-    flex-shrink: 0;
-    background: var(--color-silver-dim);
-  }
-  @media (min-width: 640px) {
-    &::before { display: inline-block; }
-  }
+  color: var(--color-ink-4);
 }
 
 /* ---------------------------------------------------------------------------
@@ -183,10 +173,10 @@ select:not([multiple]) optgroup {
    --------------------------------------------------------------------------- */
 @utility panel-lux {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-lux-lg);
-  background: linear-gradient(180deg, #17171b 0%, #101012 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 0 rgba(0, 0, 0, 0.5);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(17, 17, 20, 0.05), 0 20px 48px -20px rgba(17, 17, 20, 0.18);
 }
 
 @utility icon-lux {
@@ -197,10 +187,20 @@ select:not([multiple]) optgroup {
   height: 2.75rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(180deg, #27272c 0%, #141416 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: var(--color-silver-bright);
+  border: 1px solid #111114;
+  background: #111114;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px -6px rgba(17, 17, 20, 0.45);
+  color: #ffffff;
+}
+
+/* Titulares en serif (dirección "showroom boutique", 2026-11-28): la serif
+   de exhibición en peso regular es lo que separa una marca de autos de una
+   plantilla sans genérica. Se usa en H1 y H2; el cuerpo sigue en Geist. */
+@utility display-serif {
+  font-family: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 @utility display-accent {
@@ -213,7 +213,8 @@ select:not([multiple]) optgroup {
 }
 
 @utility lux-glow-top {
-  background-image: radial-gradient(60% 45% at 50% -8%, rgba(192, 192, 192, 0.07), transparent 70%);
+  /* Sin resplandor (auditoría 2026-11-28): fondos planos. */
+  background-image: none;
 }
 
 @utility card-lux {
@@ -238,9 +239,10 @@ select:not([multiple]) optgroup {
   font-size: 1rem; /* evita el zoom automático en iOS */
   color: var(--color-ink);
   transition: border-color 0.2s ease, background-color 0.2s ease;
-  &::placeholder { color: var(--color-ink-4); }
+  /* Un placeholder tiene que leerse como ejemplo, no como dato ya escrito. */
+  &::placeholder { color: var(--color-ink-4); opacity: 0.6; }
   &:hover { border-color: var(--color-silver-dim); }
-  &:focus { border-color: var(--color-silver-bright); background: var(--color-surface-3); }
+  &:focus { border-color: var(--color-ink); background: var(--color-surface); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
@@ -253,9 +255,7 @@ select:not([multiple]) optgroup {
 
 /* Fondo con resplandor plateado sutil detrás de portadas y bandas. */
 @utility glow-lux {
-  background-image:
-    radial-gradient(60% 50% at 50% 0%, rgba(192, 192, 192, 0.12), transparent 70%),
-    linear-gradient(180deg, var(--color-void), var(--color-bg));
+  background: var(--color-surface);
 }
 
 /* Marquesina de logos: cero JS. */
@@ -272,11 +272,7 @@ select:not([multiple]) optgroup {
 
 /* Rejilla de líneas finas para fondos de sección. */
 .lux-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -343,13 +339,13 @@ select:not([multiple]) optgroup {
 
 /* ----------------------------------------------------------------------------
    Vista previa de documentos del expediente (renderHtml del core). Papel claro
-   dentro del portal oscuro: así se lee como el PDF que va a salir. Solo tokens
-   del sistema; el "papel" usa el blanco de `--color-ink` como fondo y el negro
-   de `--color-void` como tinta, a propósito invertidos respecto de la interfaz.
+   dentro del portal: así se lee como el PDF que va a salir. Con el tema claro,
+   papel y tinta van en LITERALES (antes eran `ink`/`void` invertidos a
+   propósito y ahora se invertirían mal: papel negro).
    ---------------------------------------------------------------------------- */
 @utility papel-doc {
-  background: var(--color-ink);
-  color: var(--color-void);
+  background: #ffffff;
+  color: #111114;
   border-radius: var(--radius-lux);
   padding: 2rem 2.25rem;
   font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
@@ -361,7 +357,7 @@ select:not([multiple]) optgroup {
   & .doc-pagina-cabecera { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.65rem; letter-spacing: 0.06em; color: var(--color-silver-dim); border-bottom: 1px solid var(--color-gold); padding-bottom: 0.4rem; margin-bottom: 1.5rem; text-transform: uppercase; }
   /* Portada: título en mayúsculas espaciadas, subtítulo en cursiva, lugar y fecha, filete corto. */
   & .doc-cabecera { text-align: center; padding-bottom: 1rem; margin-bottom: 1.25rem; }
-  & .doc-cabecera::after { content: ""; display: block; width: 3.5rem; border-top: 1px solid var(--color-void); margin: 0.9rem auto 0; }
+  & .doc-cabecera::after { content: ""; display: block; width: 3.5rem; border-top: 1px solid #111114; margin: 0.9rem auto 0; }
   & .doc-titulo { font-size: 1.1rem; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.16em; }
   & .doc-subtitulo { margin-top: 0.35rem; font-style: italic; color: var(--color-silver-dim); }
   & .doc-lugar-fecha { margin-top: 0.35rem; }
@@ -381,19 +377,116 @@ select:not([multiple]) optgroup {
   & .doc-ul-vinetas { list-style: disc; }
   & .doc-ul-simple { list-style: none; padding-left: 1.2rem; }
   & .doc-ul-casillas { list-style: none; padding-left: 0.6rem; }
-  & .doc-casilla { display: inline-block; width: 0.65em; height: 0.65em; border: 1px solid var(--color-void); margin-right: 0.6em; vertical-align: -0.05em; }
+  & .doc-casilla { display: inline-block; width: 0.65em; height: 0.65em; border: 1px solid #111114; margin-right: 0.6em; vertical-align: -0.05em; }
   & .doc-tabla { width: 100%; border-collapse: collapse; margin: 0.3rem 0 0.7rem; font-size: 0.72rem; }
   & .doc-tabla th, & .doc-tabla td { border: 1px solid var(--color-line-strong); padding: 0.3rem 0.45rem; text-align: left; vertical-align: top; }
-  & .doc-tabla th { background: var(--color-silver-bright); font-weight: 700; border-bottom: 2px solid var(--color-void); }
+  & .doc-tabla th { background: #f1f1f3; font-weight: 700; border-bottom: 2px solid #111114; }
   /* Cifras a la derecha con dígitos del mismo ancho; enteros cortos al centro (alineacionesDeTabla). */
   & .doc-tabla .doc-celda-der { text-align: right; font-variant-numeric: tabular-nums; }
   & .doc-tabla .doc-celda-centro { text-align: center; }
   /* Firmas: dos por fila, con espacio para firmar encima de la raya. */
   & .doc-firmas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-top: 0.5rem; }
   & .doc-firma { text-align: center; font-size: 0.72rem; padding-top: 3.5rem; margin: 0 0.5rem 0.75rem; }
-  & .doc-firma-raya { border-top: 1px solid var(--color-void); margin-bottom: 0.3rem; }
+  & .doc-firma-raya { border-top: 1px solid #111114; margin-bottom: 0.3rem; }
   & .doc-firma-nombre { font-weight: 700; }
   /* Marca de agua "BORRADOR" de la vista previa; el isotipo tenue va solo en PDF y DOCX. */
-  & .doc-borrador::before { content: "BORRADOR"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem; font-weight: 700; letter-spacing: 0.2em; color: color-mix(in oklab, var(--color-void) 8%, transparent); transform: rotate(-30deg); pointer-events: none; }
+  & .doc-borrador::before { content: "BORRADOR"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem; font-weight: 700; letter-spacing: 0.2em; color: color-mix(in oklab, #111114 8%, transparent); transform: rotate(-30deg); pointer-events: none; }
   & strong { font-weight: 700; }
 }
+
+/* ---------------------------------------------------------------------------
+   `on-dark`: ámbito oscuro dentro del tema claro
+   ---------------------------------------------------------------------------
+   Para portadas y bandas con foto y velo oscuro (hero, galería, visor...).
+   Re-declara los tokens: como Tailwind v4 compila `text-ink` a
+   `color: var(--color-ink)`, todo lo de dentro se pinta oscuro sin tocar las
+   clases hijas. Estos valores son la paleta oscura original = brandPalette.ts
+   (scripts/verificar-paleta.mjs compara contra este bloque).
+   --------------------------------------------------------------------------- */
+@utility on-dark {
+  color-scheme: dark;
+  --color-void: #050505;
+  --color-bg: #0a0a0b;
+  --color-surface: #121214;
+  --color-surface-2: #1a1a1d;
+  --color-surface-3: #232327;
+  --color-line: #2c2c31;
+  --color-line-strong: #6d6d72;
+  --color-ink: #ffffff;
+  --color-ink-2: #b8b8be;
+  --color-ink-3: #9e9ea6;
+  --color-ink-4: #898991;
+  --color-silver: #c0c0c0;
+  --color-silver-bright: #e8e8ec;
+  --color-silver-dim: #8a8a92;
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #7dd3fc;
+  color: var(--color-ink);
+}
+
+/* `panel-lux`, `icon-lux` y el botón primario llevan hex/gradientes propios:
+   dentro de `on-dark` recuperan su versión oscura. */
+.on-dark .panel-lux,
+.on-dark.panel-lux {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, #17171b 0%, #101012 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+.on-dark .icon-lux,
+.on-dark.icon-lux {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #27272c 0%, #141416 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* El cromo lleva `text-ink`, que dentro de `on-dark` sería blanco sobre plata. */
+.on-dark .btn-accent {
+  /* Auditoría 2026-11-28: el cromo parecía deshabilitado. Blanco sólido. */
+  background: #ffffff;
+  color: #050505;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.on-dark .btn-accent:hover {
+  background: #e8e8ec;
+}
+.on-dark .btn-secondary {
+  /* Enlace de texto sobre foto: blanco, subrayado al pasar el cursor. */
+  background: transparent;
+  color: #ffffff;
+}
+.on-dark .btn-secondary:hover {
+  background: transparent;
+  color: #ffffff;
+  text-decoration: underline;
+}
+.on-dark .btn-primary {
+  /* Segunda acción sobre foto: contorno blanco, sin relleno. */
+  border-color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: #ffffff;
+  box-shadow: none;
+}
+.on-dark .btn-primary:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.on-dark .lux-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+.on-dark .lux-glow-top,
+.on-dark.lux-glow-top {
+  background-image: radial-gradient(60% 45% at 50% -8%, rgba(192, 192, 192, 0.07), transparent 70%);
+}
+.on-dark .glow-lux,
+.on-dark.glow-lux {
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, rgba(192, 192, 192, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--color-void), var(--color-bg));
+}
+
+
+

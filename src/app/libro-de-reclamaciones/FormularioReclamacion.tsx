@@ -71,7 +71,7 @@ export function FormularioReclamacion() {
 
   if (estado.fase === "registrada") {
     return (
-      <section aria-live="polite" className="space-y-6 rounded-[22px] border border-ok/30 bg-surface p-6 sm:p-8 print:border-black">
+      <section aria-live="polite" className="space-y-6 rounded-2xl border border-ok/30 bg-surface p-6 sm:p-8 print:border-black">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ok">Hoja registrada</p>

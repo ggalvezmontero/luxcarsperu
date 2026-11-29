@@ -23,7 +23,7 @@ export default function CuentaLayout({ children }: Readonly<{ children: React.Re
   return (
     <CuentaSessionProvider>
       <div className="flex min-h-screen flex-col">
-        <Navbar />
+        <Navbar tonoInicial="claro" />
         <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
           {children}
         </main>

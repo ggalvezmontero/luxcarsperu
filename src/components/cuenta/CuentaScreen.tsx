@@ -66,7 +66,7 @@ function enlaceWhatsApp(texto: string) {
  */
 export function AvisoCuentaSuspendida() {
   return (
-    <div role="status" className="rounded-[22px] border border-warn/30 bg-warn/10 p-5">
+    <div role="status" className="rounded-2xl border border-warn/30 bg-warn/10 p-5">
       <p className="text-sm font-semibold text-ink">Tu cuenta está suspendida</p>
       <p className="mt-1.5 text-sm leading-relaxed text-ink-2">
         Por ahora no puedes crear ni cambiar solicitudes. Para reactivarla,{" "}
@@ -293,7 +293,7 @@ export function CuentaScreen() {
           ) : (
             <ul className="mt-4 grid gap-3">
               {purchases.map((p) => (
-                <li key={p.id} className="rounded-[22px] border border-line bg-surface p-5">
+                <li key={p.id} className="rounded-2xl border border-line bg-surface p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="font-semibold text-ink">
@@ -314,7 +314,7 @@ export function CuentaScreen() {
                     </Badge>
                   </div>
                   {p.reply ? (
-                    <p className="mt-3 rounded-2xl border border-line bg-void/40 p-3 text-sm leading-relaxed text-ink-2">
+                    <p className="mt-3 rounded-2xl border border-line bg-surface-2/60 p-3 text-sm leading-relaxed text-ink-2">
                       <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-silver">Respuesta de Luxcars</span>
                       {p.reply}
                     </p>
@@ -353,7 +353,7 @@ export function CuentaScreen() {
                 const publicada = s.status === "aprobada" && !!s.vehicleId && publicados.has(s.vehicleId);
                 const aprobadaSinPublicar = s.status === "aprobada" && !publicada;
                 return (
-                <li key={s.id} className="rounded-[22px] border border-line bg-surface p-5">
+                <li key={s.id} className="rounded-2xl border border-line bg-surface p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="font-semibold text-ink">
@@ -388,7 +388,7 @@ export function CuentaScreen() {
                     </Link>
                   ) : null}
                   {s.status === "rechazada" && s.rejectionReason ? (
-                    <p className="mt-3 rounded-2xl border border-line bg-void/40 p-3 text-sm leading-relaxed text-ink-2">
+                    <p className="mt-3 rounded-2xl border border-line bg-surface-2/60 p-3 text-sm leading-relaxed text-ink-2">
                       <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-silver">Motivo</span>
                       {s.rejectionReason}
                     </p>
@@ -437,7 +437,7 @@ function ActionCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-[22px] border border-line bg-surface p-6 transition-colors hover:border-line-strong"
+      className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
     >
       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-2 text-silver-bright">
         <Icon name={icon} size={22} />
@@ -454,7 +454,7 @@ function ActionCard({
 
 function Empty({ text, action }: { text: string; action?: { href: string; cta: string } }) {
   return (
-    <div className="mt-4 rounded-[22px] border border-dashed border-line-strong p-6 text-center">
+    <div className="mt-4 rounded-2xl border border-dashed border-line-strong p-6 text-center">
       <p className="text-sm text-ink-3">{text}</p>
       {action ? (
         <Button href={action.href} variant="secondary" size="sm" className="mt-4">
@@ -468,7 +468,7 @@ function Empty({ text, action }: { text: string; action?: { href: string; cta: s
 /** La lectura falló: no se muestra el estado vacío (parecería que no hay solicitudes). */
 function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
-    <div role="alert" className="mt-4 rounded-[22px] border border-danger/30 bg-danger/10 p-6 text-center">
+    <div role="alert" className="mt-4 rounded-2xl border border-danger/30 bg-danger/10 p-6 text-center">
       <p className="text-sm text-ink-2">No se pudieron cargar tus solicitudes.</p>
       <Button variant="secondary" size="sm" className="mt-4" onClick={onRetry}>
         Reintentar

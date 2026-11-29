@@ -49,6 +49,17 @@ export const LOGO_MODE_CLASS: Record<LogoMode, string> = {
   gray: "grayscale brightness-150",
 };
 
+/**
+ * Lo mismo para fondo CLARO (tema claro): los SVG que ya son oscuros se dejan
+ * y los blancos pasan a negro.
+ */
+export const LOGO_MODE_CLASS_CLARO: Record<LogoMode, string> = {
+  invert: "",
+  none: "brightness-0",
+  flip: "grayscale",
+  gray: "grayscale",
+};
+
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
 /** Logo de una marca por nombre aproximado ("Dodge SRT" → Dodge). */

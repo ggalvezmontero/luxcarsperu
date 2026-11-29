@@ -2,7 +2,6 @@ import { getStockForIsr } from "@/lib/stock";
 import { Button } from "../Button";
 import { VehicleCard } from "../VehicleCard";
 import { BusquedaCard } from "./BusquedaCard";
-import { Icon } from "../ui/Icon";
 import { Section, SectionHeader } from "../ui/Section";
 import { Badge } from "../ui/Badge";
 
@@ -22,7 +21,6 @@ export async function StockSection() {
         action={
           <Button href="/comprar" variant="secondary">
             Ver todo el stock
-            <Icon name="arrowRight" size={16} />
           </Button>
         }
       />
@@ -34,7 +32,7 @@ export async function StockSection() {
       ) : null}
 
       {stock.length > 0 ? (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {stock.map((v, i) => (
             <VehicleCard key={v.id} vehicle={v} priority={i < 3} />
           ))}
@@ -43,7 +41,7 @@ export async function StockSection() {
           {stock.length < 3 ? <BusquedaCard className={stock.length === 1 ? "sm:col-span-1 lg:col-span-2" : ""} /> : null}
         </div>
       ) : (
-        <div className="mt-8 rounded-[22px] border border-dashed border-line-strong p-10 text-center">
+        <div className="mt-8 rounded-2xl border border-dashed border-line-strong p-10 text-center">
           <p className="text-lg font-semibold text-ink">Todo el stock se vendió.</p>
           <p className="mt-2 text-sm text-ink-3">Déjanos tu búsqueda y te avisamos cuando entre una unidad.</p>
           <Button href="/comprar" className="mt-6">Dejar mi búsqueda</Button>

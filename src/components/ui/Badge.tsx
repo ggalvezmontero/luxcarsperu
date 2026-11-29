@@ -49,7 +49,7 @@ export function Badge({ children, tone = "neutral", dot, onPhoto, className }: B
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
         TONES[tone],
-        onPhoto ? "bg-void/70 backdrop-blur" : FONDOS[tone],
+        onPhoto ? "on-dark bg-black/70 backdrop-blur" : FONDOS[tone],
         className,
       )}
     >

@@ -5,7 +5,6 @@ import { Button } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { LUXCARS_CONFIG } from "@/lib/config";
 import {
@@ -18,6 +17,7 @@ import {
   PDF_RUTA,
 } from "@/lib/rutaAPedido";
 import { OG_DEFAULTS, twitterCard } from "@/lib/seo";
+import { Icon } from "@/components/ui/Icon";
 
 /* ---------------------------------------------------------------------------
    Hoja de ruta del cliente que contrata la importación a pedido: qué pasa, qué
@@ -57,21 +57,22 @@ export default function RutaAPedidoPage() {
           { nombre: "Ruta a pedido", ruta: "/importar/ruta" },
         ]}
       />
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1">
         <section className="relative isolate w-full overflow-hidden bg-void lux-glow-top pt-[calc(var(--lux-nav-h)+3rem)] pb-12 sm:pt-[calc(var(--lux-nav-h)+4rem)] sm:pb-16">
-          <div className="container-lux relative">
+          <div className="container-lux relative grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
             <h1>
               <span className="eyebrow">Importación a pedido</span>{" "}
-              <span className="mt-3 block max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Tu ruta, <span className="display-accent">paso a paso</span>
+              <span className="mt-3 block max-w-3xl text-balance display-serif text-4xl leading-[1.02] text-ink sm:text-5xl lg:text-6xl">
+                Tu ruta, paso a paso
               </span>
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-base text-ink-2 sm:text-lg">
               Cinco pasos, cinco pagos y una sola visita a la notaría. Pagas todo a una sola cuenta
               separada, salvo los tributos, que van directo a SUNAT, y ves cada movimiento desde tu cuenta en luxcars.pe.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
               <Button href={PDF_RUTA} variant="accent" size="lg" data-ga-cta="ruta_pdf">
                 <Icon name="download" size={18} />
                 Descargar en una página (PDF)
@@ -81,15 +82,16 @@ export default function RutaAPedidoPage() {
                 Calcular mi importación
               </Button>
             </div>
-            <ul className="mt-8 grid max-w-2xl grid-cols-3 gap-3 text-center sm:text-left">
+            </div>
+            <ul className="grid gap-6 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1 lg:gap-8">
               {[
                 [`${deliveryWindows.fastTrack.days[0]}–${deliveryWindows.standard.days[1]}`, "días desde EE.UU."],
                 [String(PAGOS_RUTA.length), "pagos, cada uno con su comprobante"],
                 ["1", "visita a la notaría"],
               ].map(([n, l]) => (
-                <li key={l} className="rounded-2xl border border-line/80 bg-void/60 p-3 sm:p-4">
-                  <p className="whitespace-nowrap text-lg font-semibold tabular-nums text-ink sm:text-2xl">{n}</p>
-                  <p className="text-[11px] text-ink-3 sm:text-xs">{l}</p>
+                <li key={l} className="border-t border-line pt-3">
+                  <p className="whitespace-nowrap text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{n}</p>
+                  <p className="mt-1 text-xs text-ink-3 sm:text-sm">{l}</p>
                 </li>
               ))}
             </ul>
@@ -103,29 +105,24 @@ export default function RutaAPedidoPage() {
             title="Qué pasa, en orden"
             description="Cada paso tiene una parte nuestra y una tuya. La tuya siempre se resuelve desde tu cuenta o en una visita a la notaría."
           />
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line">
+          <ol className="mt-10 divide-y divide-line border-y border-line">
             {PASOS_RUTA.map((p, i) => (
-              <li key={p.titulo} className="grid gap-5 bg-surface p-6 sm:p-8 lg:grid-cols-[auto_1fr_minmax(0,18rem)] lg:gap-8">
-                <div className="flex items-start gap-4 lg:w-56">
-                  <span className="icon-lux">
-                    <Icon name={p.icon} size={22} />
-                  </span>
-                  <div>
-                    <span className="font-mono text-sm text-silver">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-1 text-lg font-semibold leading-snug text-ink">{p.titulo}</h3>
-                  </div>
-                </div>
+              <li key={p.titulo} className="grid gap-5 py-7 lg:grid-cols-[14rem_1fr_minmax(0,18rem)] lg:gap-8">
+                <h3 className="text-lg font-semibold leading-snug text-ink">
+                  <span className="mr-2 tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+                  {p.titulo}
+                </h3>
                 <div>
-                  <p className="text-sm leading-relaxed text-ink-2">{p.texto}</p>
-                  <p className="mt-3 text-sm text-ink-3">
+                  <p className="text-base leading-relaxed text-ink-2">{p.texto}</p>
+                  <p className="mt-3 text-base leading-relaxed text-ink-3">
                     <span className="font-semibold text-ink">Tu parte:</span> {p.tuParte}
                   </p>
                 </div>
                 <div className="grid content-start gap-3">
                   {p.pagos?.length ? (
                     p.pagos.map((pago) => (
-                      <div key={pago.numero} className="rounded-2xl border border-gold-dim/60 bg-void/40 p-4">
-                        <p className="eyebrow text-gold!">Pago {pago.numero} de 5</p>
+                      <div key={pago.numero} className="rounded-2xl border border-line-strong bg-surface p-4">
+                        <p className="eyebrow">Pago {pago.numero} de 5</p>
                         <p className="mt-2 text-base font-semibold text-ink">{pago.titulo}</p>
                         <p className="mt-1 text-xs leading-relaxed text-ink-3">{pago.monto}. {pago.donde}.</p>
                       </div>
@@ -154,7 +151,7 @@ export default function RutaAPedidoPage() {
             description="Todos tus pagos van a una sola cuenta, Fondos de Clientes, separada de la nuestra. Solo los tributos se pagan directo a SUNAT. Es la misma tabla de tu contrato."
           />
           {/* La tabla del contrato (Pago, Cuándo, Qué cubre, Monto, Dónde pagas), sin cifras: es una página pública. */}
-          <div role="table" aria-label="Tus cinco pagos" className="mt-10 overflow-hidden rounded-[22px] border border-line bg-surface text-sm">
+          <div role="table" aria-label="Tus cinco pagos" className="mt-10 overflow-hidden rounded-2xl border border-line bg-surface text-sm">
             <div role="row" className="hidden gap-4 border-b border-line px-5 py-3 text-[11px] uppercase tracking-[0.14em] text-ink-4 lg:grid lg:grid-cols-[7rem_minmax(0,1.1fr)_minmax(0,1.6fr)_minmax(0,1.1fr)_minmax(0,1fr)]">
               {CABECERA_PAGOS_RUTA.map((c) => (
                 <span key={c} role="columnheader">{c}</span>
@@ -167,7 +164,7 @@ export default function RutaAPedidoPage() {
                 className="grid gap-2 border-b border-line/70 px-5 py-4 last:border-b-0 lg:grid-cols-[7rem_minmax(0,1.1fr)_minmax(0,1.6fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-4"
               >
                 <p role="cell" className="flex items-center gap-3 font-semibold text-ink lg:block">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-dim/70 font-mono text-xs text-gold lg:hidden">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong font-mono text-xs text-ink lg:hidden">
                     {pago.numero}
                   </span>
                   Pago {pago.numero} de 5
@@ -186,16 +183,11 @@ export default function RutaAPedidoPage() {
               </div>
             ))}
           </div>
-          <ul className="mt-8 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {DINERO_RUTA.map((d) => (
-              <li key={d.titulo} className="flex items-start gap-4 bg-surface p-5">
-                <span className="icon-lux">
-                  <Icon name={d.icon} size={20} />
-                </span>
-                <span>
-                  <h3 className="text-sm font-semibold text-ink">{d.titulo}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-3">{d.texto}</p>
-                </span>
+              <li key={d.titulo} className="border-t border-line pt-4">
+                <h3 className="text-lg font-semibold leading-snug text-ink">{d.titulo}</h3>
+                <p className="mt-2 text-base leading-relaxed text-ink-2">{d.texto}</p>
               </li>
             ))}
           </ul>
@@ -210,29 +202,30 @@ export default function RutaAPedidoPage() {
 
         {/* Firmas y la cuenta del cliente. */}
         <Section tone="bg">
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div>
-              <SectionHeader eyebrow="Lo que firmas" title="Dos momentos de firma en todo el proceso" />
-              <ol className="mt-8 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <h2 className="mt-3 text-balance text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+                Dos momentos de firma en todo el proceso
+              </h2>
+              <ol className="mt-8 divide-y divide-line border-y border-line">
                 {FIRMAS_RUTA.map((f, i) => (
-                  <li key={f.titulo} className="flex items-start gap-4 bg-surface p-5">
-                    <span className="font-mono text-sm text-silver">{String(i + 1).padStart(2, "0")}</span>
-                    <span>
-                      <h3 className="text-sm font-semibold text-ink">{f.titulo}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-ink-3">{f.texto}</p>
-                    </span>
+                  <li key={f.titulo} className="py-5">
+                    <h3 className="text-lg font-semibold text-ink">
+                      <span className="mr-2 tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+                      {f.titulo}
+                    </h3>
+                    <p className="mt-1 text-base leading-relaxed text-ink-2">{f.texto}</p>
                   </li>
                 ))}
               </ol>
             </div>
-            <div>
-              <SectionHeader eyebrow="Tu cuenta en luxcars.pe" title="Todo el expediente, a la vista" />
-              <ul className="mt-8 grid gap-3">
+            <div className="lg:col-span-7">
+              <h2 className="mt-3 text-balance text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+                Todo el expediente, a la vista
+              </h2>
+              <ul className="mt-8 divide-y divide-line border-y border-line">
                 {CUENTA_RUTA.map((c) => (
-                  <li key={c} className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 text-sm text-ink-2">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-silver-bright">
-                      <Icon name="check" size={16} />
-                    </span>
+                  <li key={c} className="py-4 text-base text-ink-2">
                     {c}
                   </li>
                 ))}

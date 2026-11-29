@@ -16,7 +16,7 @@ import { LEY_RETORNO } from "@/lib/retorno";
  * metadatos que exigen un color literal: la barra del navegador en móvil.
  * Vive aquí y no en el componente porque en los .tsx no se escriben hex.
  */
-export const BRAND_THEME_COLOR = "#050505";
+export const BRAND_THEME_COLOR = "#ffffff";
 
 /* ---------------------------------------------------------------------------
    CÓMO SE ESCRIBE EL COPY DE ESTE ARCHIVO

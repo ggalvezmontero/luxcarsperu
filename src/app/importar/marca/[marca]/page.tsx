@@ -182,7 +182,7 @@ export default async function MarcaPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         <Section tone="bg" padding="tight">
           <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-2 text-sm text-ink-4">
@@ -195,12 +195,12 @@ export default async function MarcaPage({ params }: Props) {
               <span className="eyebrow">
                 <Link href="/importar" className="transition-colors hover:text-ink">Importación de autos a pedido</Link>
               </span>{" "}
-              <span className="mt-3 block text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              <span className="mt-3 block text-balance display-serif text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-[3.5rem]">
                 {m.nombre} en Perú: cuánto cuesta cada modelo puesto en Lima
               </span>
             </h1>
             <p className="mt-4 text-pretty text-base leading-relaxed text-ink-2 sm:text-lg">{textoResumen}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
               <Button href="/calculadora" variant="accent" size="lg">
                 <Icon name="calculator" size={18} />
                 Calcular mi {m.nombre}
@@ -213,38 +213,44 @@ export default async function MarcaPage({ params }: Props) {
         </Section>
 
         <Section tone="void">
-          <SectionHeader
-            eyebrow="Origen y arancel"
-            title={`Qué modelos de ${m.nombre} pagan ad valorem`}
-            description="El 0% no se gana por comprar en Miami: exige que el vehículo sea nuevo, originario de Estados Unidos y que llegue con certificado de origen."
-          />
-          <div className="mt-10 overflow-x-auto panel-lux">
-            <table className="w-full min-w-[34rem] text-left text-sm">
-              <thead>
-                <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-ink-4">
-                  <th scope="col" className="px-5 py-4 font-semibold">Modelos</th>
-                  <th scope="col" className="px-5 py-4 font-semibold">Se ensamblan en</th>
-                  <th scope="col" className="px-5 py-4 font-semibold">Ad valorem que cotizamos</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {m.grupos.map((g) => (
-                  <tr key={`${g.cotizacion}-${g.pais}`}>
-                    <th scope="row" className="px-5 py-4 font-medium leading-relaxed text-ink">{g.modelos.join(" · ")}</th>
-                    <td className="px-5 py-4 text-ink-2">{g.pais}</td>
-                    <td className="px-5 py-4 text-ink-2">{COTIZACION[g.cotizacion]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="self-start lg:sticky lg:top-24 lg:col-span-4">
+              <SectionHeader
+                eyebrow="Origen y arancel"
+                title={`Qué modelos de ${m.nombre} pagan ad valorem`}
+                description="El 0% no se gana por comprar en Miami: exige que el vehículo sea nuevo, originario de Estados Unidos y que llegue con certificado de origen."
+              />
+            </div>
+            <div className="lg:col-span-8">
+              <div className="overflow-x-auto panel-lux">
+                <table className="w-full min-w-[34rem] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-ink-4">
+                      <th scope="col" className="px-5 py-4 font-semibold">Modelos</th>
+                      <th scope="col" className="px-5 py-4 font-semibold">Se ensamblan en</th>
+                      <th scope="col" className="px-5 py-4 font-semibold">Ad valorem que cotizamos</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {m.grupos.map((g) => (
+                      <tr key={`${g.cotizacion}-${g.pais}`}>
+                        <th scope="row" className="px-5 py-4 font-medium leading-relaxed text-ink">{g.modelos.join(" · ")}</th>
+                        <td className="px-5 py-4 text-ink-2">{g.pais}</td>
+                        <td className="px-5 py-4 text-ink-2">{COTIZACION[g.cotizacion]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-ink-3">
+                Es lo que cotizamos hoy, con la regla prudente: ante la duda, {GENERAL}. Varios modelos cambian de planta de un año a otro, así que antes de comprar lo confirmamos con el VIN de la unidad. La regla completa está en la guía de{" "}
+                <Link href={rutaGuia("ad-valorem-0-autos-estados-unidos")} className="font-semibold text-ink underline underline-offset-4">
+                  ad valorem 0%
+                </Link>
+                .
+              </p>
+            </div>
           </div>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-3">
-            Es lo que cotizamos hoy, con la regla prudente: ante la duda, {GENERAL}. Varios modelos cambian de planta de un año a otro, así que antes de comprar lo confirmamos con el VIN de la unidad. La regla completa está en la guía de{" "}
-            <Link href={rutaGuia("ad-valorem-0-autos-estados-unidos")} className="font-semibold text-ink underline underline-offset-4">
-              ad valorem 0%
-            </Link>
-            .
-          </p>
         </Section>
 
         <Section tone="bg">
@@ -258,28 +264,28 @@ export default async function MarcaPage({ params }: Props) {
             }
           />
           {calculados.length > 0 ? (
-            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
               {calculados.map(({ v, e }) => (
-                <li key={v.id}>
+                <li key={v.id} className="bg-surface">
                   <Link
                     href={rutaModelo(v.id)}
-                    className="group flex h-full flex-col justify-between gap-5 panel-lux p-6 transition-colors hover:border-line-strong"
+                    className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-2 sm:px-6"
                   >
-                    <span>
-                      <span className="block text-base font-semibold leading-snug text-ink">{v.name}</span>
-                      <span className="mt-1 block text-sm tabular-nums text-ink-3">
-                        {formatCurrency(e.input.priceMiami)} en EE.UU.
+                    <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                      <span className="block">
+                        <span className="block text-base font-semibold leading-snug text-ink">{v.name}</span>
+                        <span className="mt-0.5 block text-sm tabular-nums text-ink-3">
+                          {formatCurrency(e.input.priceMiami)} en EE.UU.
+                        </span>
                       </span>
-                    </span>
-                    <span className="flex items-end justify-between gap-3 border-t border-line pt-4">
-                      <span>
+                      <span className="mt-2 block sm:mt-0 sm:text-right">
                         <span className="block text-[11px] uppercase tracking-[0.12em] text-ink-4">Puesto en Lima</span>
                         <span className="mt-0.5 block text-xl font-semibold tabular-nums tracking-tight text-ink">
                           {formatCurrency(e.finalEstimate)}
                         </span>
                       </span>
-                      <Icon name="arrowRight" size={18} className="shrink-0 text-silver transition-transform group-hover:translate-x-1" />
                     </span>
+                    <Icon name="arrowRight" size={18} className="shrink-0 text-silver transition-transform group-hover:translate-x-1" />
                   </Link>
                 </li>
               ))}
@@ -310,7 +316,7 @@ export default async function MarcaPage({ params }: Props) {
               ))}
             </div>
           ) : (
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
               <Button href="/comprar" variant="secondary">Ver el stock disponible</Button>
               <Button href="/cuenta/comprar" variant="secondary">Pedir que lo busquen</Button>
             </div>
@@ -323,16 +329,16 @@ export default async function MarcaPage({ params }: Props) {
               <SectionHeader eyebrow="Dudas comunes" title={`Preguntas sobre importar ${m.nombre}`} />
             </div>
             <div className="lg:col-span-8">
-              <div className="divide-y divide-line panel-lux">
+              <div className="divide-y divide-line border-y border-line">
                 {preguntas.map((item, i) => (
-                  <details key={item.pregunta} className="group px-5 sm:px-6" open={i === 0}>
+                  <details key={item.pregunta} className="group" open={i === 0}>
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
                       <h3 className="text-base font-medium">{item.pregunta}</h3>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:border-silver group-open:text-ink">
-                        <Icon name="close" size={16} className="rotate-45" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:text-ink">
+                        <Icon name="close" size={18} className="rotate-45" />
                       </span>
                     </summary>
-                    <p className="pb-6 pr-12 text-sm leading-relaxed text-ink-2 sm:text-[15px]">{item.respuesta}</p>
+                    <p className="pb-6 pr-12 text-base leading-relaxed text-ink-2">{item.respuesta}</p>
                   </details>
                 ))}
               </div>

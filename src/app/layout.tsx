@@ -152,7 +152,7 @@ export default function RootLayout({
   return (
     <html lang="es-PE">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} bg-bg text-ink antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} bg-white text-ink antialiased`}
       >
         <script
           type="application/ld+json"

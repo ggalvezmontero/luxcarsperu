@@ -3,7 +3,6 @@ import Link from "next/link";
 import { FOTOS_PROCESO, type FotoProceso } from "@/lib/fotosProceso";
 import { Button } from "../Button";
 import { CreditoFoto } from "../CreditoFoto";
-import { Icon } from "../ui/Icon";
 import { Section, SectionHeader } from "../ui/Section";
 
 /**
@@ -40,7 +39,7 @@ const PASOS: { n: string; title: string; text: string; foto: FotoProceso }[] = [
 
 export function ImportBand() {
   return (
-    <Section id="timeline" tone="bg">
+    <Section id="timeline" tone="void">
       <SectionHeader
         eyebrow="Importación a pedido"
         title="Así traemos tu auto desde Estados Unidos"
@@ -48,28 +47,25 @@ export function ImportBand() {
         action={
           <Button href="/como-funciona" variant="secondary" data-ga-cta="portada_importacion_proceso">
             Ver el proceso completo
-            <Icon name="arrowRight" size={16} />
           </Button>
         }
       />
-      <ol className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <ol className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {PASOS.map((p) => (
-          <li key={p.n} className="group overflow-hidden panel-lux">
-            <div className="relative aspect-[4/3] w-full">
+          <li key={p.n} className="group">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface-2">
               <Image
                 src={p.foto.src}
                 alt={p.foto.alt}
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                className="object-cover"
               />
-              <span className="absolute left-3 top-3 rounded-full bg-void/70 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-silver-bright backdrop-blur">
-                {p.n}
-              </span>
             </div>
-            <div className="p-4 sm:p-5">
-              <h3 className="text-base font-semibold text-ink sm:text-lg">{p.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-3 sm:text-sm">{p.text}</p>
+            <div className="pt-4">
+              <p className="text-sm tabular-nums text-ink-4">{p.n}</p>
+              <h3 className="mt-1 text-xl font-medium tracking-[-0.01em] text-ink">{p.title}</h3>
+              <p className="mt-2 text-[15px] leading-[1.6] text-ink-3">{p.text}</p>
               {p.foto.credito ? (
                 <CreditoFoto
                   credito={p.foto.credito.autor}

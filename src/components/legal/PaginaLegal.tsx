@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Button } from "../Button";
 import { Footer } from "../Footer";
 import { Navbar } from "../Navbar";
-import { Icon, WhatsAppIcon, type IconName } from "../ui/Icon";
+import { Icon, type IconName } from "../ui/Icon";
 import { LUXCARS_CONFIG } from "@/lib/config";
 
 export type SeccionLegal = {
@@ -13,7 +13,7 @@ export type SeccionLegal = {
   contenido: ReactNode;
 };
 
-export type ResumenLegal = { icon: IconName; titulo: string; texto: string };
+export type ResumenLegal = { icon?: IconName; titulo: string; texto: string };
 
 /**
  * Plantilla de las páginas legales (términos, privacidad, cookies).
@@ -24,7 +24,6 @@ export type ResumenLegal = { icon: IconName; titulo: string; texto: string };
  * Los textos de h1 y h2 no cambian: los lee Google.
  */
 export function PaginaLegal({
-  eyebrow,
   titulo,
   actualizada,
   intro,
@@ -49,14 +48,13 @@ export function PaginaLegal({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         {/* Cabecera */}
-        <header className="lux-glow-top border-b border-white/[0.06] bg-void">
+        <header className="lux-glow-top border-b border-line bg-void">
           <div className="container-lux py-14 sm:py-20">
             <div className="max-w-3xl">
-              <p className="eyebrow">{eyebrow}</p>
-              <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+              <h1 className="text-balance display-serif text-4xl leading-[1.02] text-ink sm:text-5xl lg:text-6xl">
                 {titulo}
               </h1>
               <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-ink-2 sm:text-lg">{intro}</p>
@@ -66,16 +64,11 @@ export function PaginaLegal({
               </p>
             </div>
 
-            <dl className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-3">
+            <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
               {resumen.map((r) => (
-                <div key={r.titulo} className="flex gap-4 bg-surface p-5 sm:p-6">
-                  <span className="icon-lux !h-10 !w-10">
-                    <Icon name={r.icon} size={18} />
-                  </span>
-                  <div>
-                    <dt className="text-sm font-semibold text-ink">{r.titulo}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-ink-3">{r.texto}</dd>
-                  </div>
+                <div key={r.titulo} className="border-t border-line pt-4">
+                  <dt className="text-lg font-semibold text-ink">{r.titulo}</dt>
+                  <dd className="mt-1 text-base leading-relaxed text-ink-2">{r.texto}</dd>
                 </div>
               ))}
             </dl>
@@ -113,7 +106,7 @@ export function PaginaLegal({
                     <div className="grid gap-4 sm:grid-cols-[3.5rem_1fr]">
                       <span className="font-mono text-sm tabular-nums text-silver-dim">{num(i)}</span>
                       <div className="min-w-0">
-                        <h2 id={`${s.id}-titulo`} className="text-balance text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                        <h2 id={`${s.id}-titulo`} className="text-balance text-xl font-medium tracking-[-0.02em] text-ink sm:text-2xl">
                           {s.titulo}
                         </h2>
                         <div className="prosa-legal mt-4">{s.contenido}</div>
@@ -127,37 +120,41 @@ export function PaginaLegal({
                   <div className="grid gap-4 sm:grid-cols-[3.5rem_1fr]">
                     <span className="font-mono text-sm tabular-nums text-silver-dim">{num(total - 1)}</span>
                     <div className="min-w-0">
-                      <h2 id="contacto-titulo" className="text-balance text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                      <h2 id="contacto-titulo" className="text-balance text-xl font-medium tracking-[-0.02em] text-ink sm:text-2xl">
                         {contactoTitulo}
                       </h2>
                       <p className="prosa-legal mt-4">{contactoTexto}</p>
-                      <div className="mt-6 grid gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-2">
-                        <a
-                          href={`mailto:${contact.email}`}
-                          className="group flex items-center gap-4 bg-surface p-5 transition-colors hover:bg-surface-2"
-                        >
-                          <span className="icon-lux !h-10 !w-10">
+                      <div className="mt-6 grid gap-x-10 sm:grid-cols-2">
+                        <div className="flex items-start gap-4 border-t border-line py-4">
+                          <span className="icon-lux !h-10 !w-10 shrink-0">
                             <Icon name="mail" size={18} />
                           </span>
-                          <span className="min-w-0">
-                            <span className="block text-[11px] uppercase tracking-[0.14em] text-ink-4">Email</span>
-                            <span className="block truncate text-sm font-semibold text-ink">{contact.email}</span>
+                          <div>
+                          <p className="text-xs uppercase tracking-[0.14em] text-ink-4">Email</p>
+                          <a
+                            href={`mailto:${contact.email}`}
+                            className="mt-1 inline-block break-all text-lg font-semibold text-ink underline-offset-4 hover:underline"
+                          >
+                            {contact.email}
+                          </a>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-4 border-t border-line py-4">
+                          <span className="icon-lux !h-10 !w-10 shrink-0">
+                            <Icon name="phone" size={18} />
                           </span>
-                        </a>
-                        <a
-                          href={`https://wa.me/${contact.whatsappNumber}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-center gap-4 bg-surface p-5 transition-colors hover:bg-surface-2"
-                        >
-                          <span className="icon-lux !h-10 !w-10 !text-whatsapp">
-                            <WhatsAppIcon size={18} />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-[11px] uppercase tracking-[0.14em] text-ink-4">WhatsApp</span>
-                            <span className="block text-sm font-semibold text-ink">{contact.phone}</span>
-                          </span>
-                        </a>
+                          <div>
+                          <p className="text-xs uppercase tracking-[0.14em] text-ink-4">WhatsApp</p>
+                          <a
+                            href={`https://wa.me/${contact.whatsappNumber}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-block text-lg font-semibold text-ink underline-offset-4 hover:underline"
+                          >
+                            {contact.phone}
+                          </a>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>

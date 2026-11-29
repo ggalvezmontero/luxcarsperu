@@ -79,7 +79,7 @@ const SECCIONES: SeccionLegal[] = [
     id: "tipos",
     titulo: "Tipos de Cookies que Utilizamos",
     contenido: (
-      <div className="grid gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-2">
+      <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
         {TIPOS.map((t) => (
           <div key={t.titulo} className="bg-surface p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
@@ -149,7 +149,7 @@ const SECCIONES: SeccionLegal[] = [
     id: "navegadores",
     titulo: "Instrucciones por Navegador",
     contenido: (
-      <dl className="grid gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-2">
+      <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
         {NAVEGADORES.map((n) => (
           <div key={n.nombre} className="bg-surface p-4 sm:p-5">
             <dt className="text-sm font-semibold text-ink">{n.nombre}</dt>

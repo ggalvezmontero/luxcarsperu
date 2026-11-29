@@ -26,6 +26,7 @@ import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeader } from "@/components/ui/Section";
+import { Tabs, type Pestaña } from "@/components/ui/Tabs";
 import { BrokerModule } from "@/core/modules/BrokerModule";
 import { PRICING_CONFIG, currentYearInLima, oldestImportableModelYear } from "@/core/pricing/pricingConfig";
 import {
@@ -188,6 +189,115 @@ export default async function CalculadoraPage() {
     },
   ];
 
+  const pestañas: Pestaña[] = [
+    ...(ejemplo
+      ? [
+          {
+            id: "cascada",
+            label: "Cascada de tributos",
+            content: (
+              <>
+                <ol className="divide-y divide-line">
+                  {pasos.map((p) => (
+                    <li key={p.n} className="flex gap-4 p-5 sm:p-6">
+                      <span className="w-6 shrink-0 pt-0.5 text-base font-semibold tabular-nums text-ink-4">
+                        {p.n}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                          <h3 className="text-base font-semibold text-ink">{p.titulo}</h3>
+                          <p className="text-base font-semibold tabular-nums text-ink">{formatCurrency(p.monto)}</p>
+                        </div>
+                        <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-ink-4">{p.formula}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-3">{p.nota}</p>
+                      </div>
+                    </li>
+                  ))}
+                  <li className="flex flex-wrap items-center justify-between gap-4 bg-surface-2 p-5 sm:p-6">
+                    <p className="text-base font-semibold text-ink">Costo final puesto en Lima, con placas</p>
+                    <p className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{formatCurrency(ejemplo.e.finalEstimate)}</p>
+                  </li>
+                </ol>
+                <p className="border-t border-line px-5 py-4 text-xs leading-relaxed text-ink-4 sm:px-6">
+                  Aparte, la percepción del IGV ({formatRate(ejemplo.e.percepcionRate)}, {formatCurrency(ejemplo.e.percepcion)}): un adelanto recuperable que se paga el día del despacho.
+                </p>
+              </>
+            ),
+          },
+        ]
+      : []),
+    {
+      id: "comision",
+      label: "Comisión por tramos",
+      content: (
+        <>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[20rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-ink-4">
+                  <th scope="col" className="px-5 py-4 font-semibold sm:px-6">Tramo del costo puesto en Lima</th>
+                  <th scope="col" className="px-5 py-4 text-right font-semibold sm:px-6">Tasa del tramo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {filasComision.map((f) => (
+                  <tr key={f.tramo}>
+                    <th scope="row" className="px-5 py-4 font-medium text-ink sm:px-6">{f.tramo}</th>
+                    <td className="px-5 py-4 text-right tabular-nums text-ink-2 sm:px-6">{f.tasa}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="space-y-4 border-t border-line p-5 text-pretty text-sm leading-relaxed text-ink-3 sm:p-6">
+            <p>
+              El costo puesto en Lima es el valor CIF más los tributos y los costos de aduana, antes de la comisión. El cargo de Fast Track va aparte y no entra en la base.
+            </p>
+            <p>
+              Comisión mínima: {comisionMinima}. La inspección, la compra, el embarque y el trámite cuestan lo mismo para cualquier auto, y el mínimo cubre ese trabajo en los vehículos de menor valor. Todas las cifras de la comisión incluyen IGV: no se suma nada al final.
+            </p>
+            {ejemplo ? (
+              <p>
+                En el ejemplo de arriba, el {ejemplo.v.name} tiene un costo puesto en Lima de {formatCurrency(ejemplo.e.brokerFeeBase)}, así que paga {formatRate(ejemplo.e.brokerFeeRate)}: {formatCurrency(ejemplo.e.brokerFee)} de comisión.
+              </p>
+            ) : null}
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "isc",
+      label: "ISC por motor",
+      content: (
+        <>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[34rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-ink-4">
+                  <th scope="col" className="px-5 py-4 font-semibold sm:px-6">Motor</th>
+                  <th scope="col" className="px-5 py-4 font-semibold">ISC si es nuevo</th>
+                  <th scope="col" className="px-5 py-4 font-semibold sm:px-6">ISC si es usado</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {filasIsc.map((f) => (
+                  <tr key={f.motor}>
+                    <th scope="row" className="px-5 py-4 font-medium text-ink sm:px-6">{f.motor}</th>
+                    <td className="px-5 py-4 tabular-nums text-ink-2">{f.nuevo}</td>
+                    <td className="px-5 py-4 tabular-nums text-ink-2 sm:px-6">{f.usado}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-line p-5 text-sm leading-relaxed text-ink-3 sm:p-6">
+            Un híbrido suave de 48 V no cuenta como híbrido para el ISC: tributa como gasolina. Antes de comprar confirmamos la versión exacta con el VIN de la unidad.
+          </p>
+        </>
+      ),
+    },
+  ];
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -215,7 +325,7 @@ export default async function CalculadoraPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         <CalculatorSection
           presets={simulationPresets(vehiculos)}
@@ -223,35 +333,37 @@ export default async function CalculadoraPage() {
           // Mismo texto que TITLE: el <span> solo cambia la tipografía.
           titulo={
             <>
-              Calculadora de importación de autos <span className="display-accent">a Perú</span>
+              Calculadora de importación de autos a Perú
             </>
           }
           tituloComo="h1"
+          // En teléfono la descripción ya dice lo esencial; la tira de confianza
+          // solo desde sm, para que el formulario entre en la primera pantalla.
           bajoTitulo={
-            <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-7 gap-y-2 text-sm text-ink-3">
+            <ul key="garantias" className="hidden shrink-0 grid-cols-2 gap-x-6 gap-y-1.5 text-[13px] text-ink-3 lg:grid">
               {[
                 { icon: "check" as const, texto: "Gratis y sin registro" },
                 { icon: "fileCheck" as const, texto: "Tasas SUNAT vigentes" },
                 { icon: "calculator" as const, texto: "Desglose línea por línea" },
                 { icon: "share" as const, texto: "PDF y enlace para compartir" },
-              ].map((t) => (
-                <li key={t.texto} className="inline-flex items-center gap-2">
-                  <Icon name={t.icon} size={15} className="text-silver" />
-                  {t.texto}
+              ].map((g) => (
+                <li key={g.texto} className="flex items-center gap-2">
+                  <Icon name={g.icon} size={15} className="shrink-0 text-ink-3" />
+                  {g.texto}
                 </li>
               ))}
             </ul>
           }
         />
 
-        <Section tone="bg">
+        <Section tone="dark">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
+            <div className="self-start lg:sticky lg:top-24 lg:col-span-4">
               <SectionHeader
                 eyebrow="Cómo se calcula"
                 title={
                   <>
-                    Los impuestos van <span className="display-accent">en cascada,</span> no en un porcentaje plano
+                    Los impuestos van en cascada, no en un porcentaje plano
                   </>
                 }
               />
@@ -264,7 +376,7 @@ export default async function CalculadoraPage() {
                 </p>
                 {ejemplo ? (
                   <p>
-                    A la derecha, el cálculo resuelto para{" "}
+                    Aquí tienes el cálculo resuelto para{" "}
                     <Link href={rutaModelo(ejemplo.v.id)} className="font-semibold text-ink underline underline-offset-4">
                       {ejemplo.v.name}
                     </Link>
@@ -274,163 +386,84 @@ export default async function CalculadoraPage() {
               </div>
             </div>
 
-            {ejemplo ? (
-              <div className="lg:col-span-7">
-                <ol className="divide-y divide-line panel-lux">
-                  {pasos.map((p) => (
-                    <li key={p.n} className="flex gap-4 p-5 sm:p-6">
-                      <span className="icon-lux !h-9 !w-9 text-sm font-semibold tabular-nums">
-                        {p.n}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                          <h3 className="text-base font-semibold text-ink">{p.titulo}</h3>
-                          <p className="text-base font-semibold tabular-nums text-ink">{formatCurrency(p.monto)}</p>
-                        </div>
-                        <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-ink-4">{p.formula}</p>
-                        <p className="mt-2 text-sm leading-relaxed text-ink-3">{p.nota}</p>
-                      </div>
-                    </li>
-                  ))}
-                  <li className="flex flex-wrap items-center justify-between gap-4 rounded-b-[22px] bg-white/[0.03] p-5 sm:p-6">
-                    <p className="text-base font-semibold text-ink">Costo final puesto en Lima, con placas</p>
-                    <p className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{formatCurrency(ejemplo.e.finalEstimate)}</p>
-                  </li>
-                </ol>
-                <p className="mt-3 px-1 text-xs leading-relaxed text-ink-4">
-                  Aparte, la percepción del IGV ({formatRate(ejemplo.e.percepcionRate)}, {formatCurrency(ejemplo.e.percepcion)}): un adelanto recuperable que se paga el día del despacho.
-                </p>
-              </div>
-            ) : null}
+            <div className="min-w-0 lg:col-span-8">
+              <Tabs className="panel-lux overflow-hidden" pestañas={pestañas} inicial={ejemplo ? "cascada" : "comision"} />
+            </div>
           </div>
         </Section>
 
         <Section tone="void">
-          <SectionHeader
-            eyebrow="Servicio Luxcars"
-            title="Una comisión por tramos, no un porcentaje plano"
-            description="El costo puesto en Lima define el tramo, y la tasa de ese tramo se aplica sobre todo el costo. Cuanto más caro el auto, menor el porcentaje."
-          />
-          <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-10">
-            <div className="overflow-x-auto panel-lux lg:col-span-7">
-              <table className="w-full min-w-[22rem] text-left text-sm">
-                <thead>
-                  <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-ink-4">
-                    <th scope="col" className="px-5 py-4 font-semibold">Tramo del costo puesto en Lima</th>
-                    <th scope="col" className="px-5 py-4 text-right font-semibold">Tasa del tramo</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line">
-                  {filasComision.map((f) => (
-                    <tr key={f.tramo}>
-                      <th scope="row" className="px-5 py-4 font-medium text-ink">{f.tramo}</th>
-                      <td className="px-5 py-4 text-right tabular-nums text-ink-2">{f.tasa}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="space-y-4 text-pretty text-sm leading-relaxed text-ink-3 lg:col-span-5">
-              <p>
-                El costo puesto en Lima es el valor CIF más los tributos y los costos de aduana, antes de la comisión. El cargo de Fast Track va aparte y no entra en la base.
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-8">
+              <p className="eyebrow mb-4">Los más pedidos</p>
+              <h2 className="display-serif text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-[3.5rem]">
+                Cuánto cuesta importar los modelos más pedidos
+              </h2>
+              <p className="mt-4 max-w-2xl text-pretty text-[17px] leading-[1.65] text-ink-2">
+                Cada uno con su precio en Estados Unidos, sus tributos y el costo final puesto en Lima.
               </p>
-              <p>
-                Comisión mínima: {comisionMinima}. La inspección, la compra, el embarque y el trámite cuestan lo mismo para cualquier auto, y el mínimo cubre ese trabajo en los vehículos de menor valor. Todas las cifras de la comisión incluyen IGV: no se suma nada al final.
-              </p>
-              {ejemplo ? (
-                <p>
-                  En el ejemplo de arriba, el {ejemplo.v.name} tiene un costo puesto en Lima de {formatCurrency(ejemplo.e.brokerFeeBase)}, así que paga {formatRate(ejemplo.e.brokerFeeRate)}: {formatCurrency(ejemplo.e.brokerFee)} de comisión.
-                </p>
+              {cotizables.length > 0 ? (
+                <>
+                  <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+                    {cotizables.slice(0, 12).map((o) => (
+                      <li key={o.id} className="bg-surface">
+                        <Link
+                          href={rutaModelo(o.id)}
+                          className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-2 sm:px-6"
+                        >
+                          <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                            <span className="block text-base font-semibold leading-snug text-ink">{o.name}</span>
+                            <span className="mt-0.5 block text-sm text-ink-3 sm:mt-0 sm:text-right">{o.segment}</span>
+                          </span>
+                          <Icon name="arrowRight" size={18} className="shrink-0 text-silver transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/importar#mas-buscados"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink underline underline-offset-4"
+                  >
+                    Ver los 21 modelos
+                    <Icon name="arrowRight" size={16} />
+                  </Link>
+                </>
               ) : null}
+            </div>
+            <div className="lg:col-span-4">
+              <h2 className="text-xl font-medium text-ink">
+                Entiende cada línea del cálculo
+              </h2>
+              <GuiasDestacadas variante="lista" compacta />
             </div>
           </div>
         </Section>
 
         <Section tone="bg">
-          <SectionHeader
-            eyebrow="ISC por tipo de motor"
-            title="El motor decide el impuesto más variable"
-            description="El Impuesto Selectivo al Consumo va de 0% a 40% según la propulsión y la condición del vehículo. Es lo que más mueve el resultado."
-          />
-          <div className="mt-10 overflow-x-auto panel-lux">
-            <table className="w-full min-w-[34rem] text-left text-sm">
-              <thead>
-                <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-ink-4">
-                  <th scope="col" className="px-5 py-4 font-semibold">Motor</th>
-                  <th scope="col" className="px-5 py-4 font-semibold">ISC si es nuevo</th>
-                  <th scope="col" className="px-5 py-4 font-semibold">ISC si es usado</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {filasIsc.map((f) => (
-                  <tr key={f.motor}>
-                    <th scope="row" className="px-5 py-4 font-medium text-ink">{f.motor}</th>
-                    <td className="px-5 py-4 tabular-nums text-ink-2">{f.nuevo}</td>
-                    <td className="px-5 py-4 tabular-nums text-ink-2">{f.usado}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-3">
-            Un híbrido suave de 48 V no cuenta como híbrido para el ISC: tributa como gasolina. Antes de comprar confirmamos la versión exacta con el VIN de la unidad.
-          </p>
-        </Section>
-
-        <Section tone="void">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
               <SectionHeader eyebrow="Dudas comunes" title="Preguntas sobre la calculadora" />
               <Button href="/importar" variant="secondary" className="mt-6">
                 Importación de autos a pedido
-                <Icon name="arrowRight" size={16} />
               </Button>
             </div>
             <div className="lg:col-span-8">
-              <div className="divide-y divide-line panel-lux">
+              <div className="divide-y divide-line border-y border-line">
                 {preguntas.map((item, i) => (
-                  <details key={item.pregunta} className="group px-5 sm:px-6" open={i === 0}>
+                  <details key={item.pregunta} className="group" open={i === 0}>
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
                       <h3 className="text-base font-medium">{item.pregunta}</h3>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:border-silver group-open:text-ink">
-                        <Icon name="close" size={16} className="rotate-45" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center text-ink-3 transition-transform duration-300 group-open:rotate-45 group-open:text-ink">
+                        <Icon name="close" size={18} className="rotate-45" />
                       </span>
                     </summary>
-                    <p className="pb-6 pr-12 text-sm leading-relaxed text-ink-2 sm:text-[15px]">{item.respuesta}</p>
+                    <p className="pb-6 pr-12 text-base leading-relaxed text-ink-2">{item.respuesta}</p>
                   </details>
                 ))}
               </div>
             </div>
           </div>
         </Section>
-
-        {cotizables.length > 0 ? (
-          <Section tone="bg">
-            <SectionHeader
-              eyebrow="Ya calculados"
-              title="Cuánto cuesta importar los modelos más pedidos"
-              description="Cada uno con su precio en Estados Unidos, sus tributos y el costo final puesto en Lima."
-            />
-            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {cotizables.map((o) => (
-                <li key={o.id}>
-                  <Link
-                    href={rutaModelo(o.id)}
-                    className="group flex h-full items-center justify-between gap-4 panel-lux p-5 transition-colors hover:border-line-strong"
-                  >
-                    <span>
-                      <span className="block text-base font-semibold leading-snug text-ink">{o.name}</span>
-                      <span className="mt-1 block text-sm text-ink-3">{o.segment}</span>
-                    </span>
-                    <Icon name="arrowRight" size={18} className="shrink-0 text-silver transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        ) : null}
-
-        <GuiasDestacadas tone="bg" titulo="Entiende cada línea del cálculo" />
 
         <Section tone="void" padding="tight">
           <CtaBand

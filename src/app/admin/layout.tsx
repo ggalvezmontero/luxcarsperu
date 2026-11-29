@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -53,9 +54,8 @@ export default async function AdminLayout({
     <div className="min-h-screen bg-bg text-ink">
       <header className="border-b border-line bg-surface/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-10">
-          <Link href="/portal" className="flex items-baseline gap-2 rounded-lux px-1 py-1">
-            <span className="text-sm font-semibold tracking-[0.3em] text-ink">LUX</span>
-            <span className="text-sm font-light tracking-[0.3em] text-silver">CARS</span>
+          <Link href="/portal" className="flex items-center gap-2 rounded-lux px-1 py-1">
+            <Image src="/brand/logo-negro.svg" alt="Luxcars" width={1010} height={590} className="h-9 w-auto" />
             <span className="ml-3 text-[11px] font-medium uppercase tracking-[0.28em] text-ink-4">
               Administración
             </span>

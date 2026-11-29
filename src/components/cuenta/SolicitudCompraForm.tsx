@@ -120,7 +120,7 @@ export function SolicitudCompraForm() {
           description="Lo buscamos en Estados Unidos o en Lima y te proponemos opciones con el costo real puesto en tu puerta. Sin compromiso."
         />
 
-        <form onSubmit={onSubmit} noValidate className="mt-8 rounded-[22px] border border-line bg-surface p-6 sm:p-8">
+        <form onSubmit={onSubmit} noValidate className="mt-8 rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <div className="grid gap-4 sm:grid-cols-2">
             <BrandModelPicker
               idPrefix="sc"

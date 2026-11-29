@@ -24,6 +24,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { VerificarCorreo } from "@/components/auth/VerificarCorreo";
 import { enviarCodigoDeVerificacion, esCorreoSinVerificar } from "@/lib/auth/verificacion";
@@ -159,14 +160,7 @@ export function PortalLoginForm() {
   return (
     <div className="w-full max-w-sm">
       <div className="mb-8 text-center">
-        <p className="flex items-baseline justify-center gap-2">
-          <span className="text-lg font-semibold tracking-[0.34em] text-ink">
-            LUX
-          </span>
-          <span className="text-lg font-light tracking-[0.34em] text-silver">
-            CARS
-          </span>
-        </p>
+        <Image src="/brand/logo-negro.svg" alt="Luxcars" width={1010} height={590} className="mx-auto h-12 w-auto" />
         <p className="mt-3 text-[0.62rem] uppercase tracking-[0.22em] text-ink-4">
           Portal interno
         </p>

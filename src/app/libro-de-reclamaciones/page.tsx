@@ -35,12 +35,12 @@ export default function LibroDeReclamacionesPage() {
   const { legalName, ruc, contact } = LUXCARS_CONFIG;
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      <Navbar tonoInicial="claro" />
       <main id="contenido" className="w-full flex-1 pt-[calc(var(--lux-nav-h)+3rem)] pb-20">
         <div className="container-lux max-w-3xl space-y-10">
           <div>
             <p className="eyebrow">Ley 29571 · Código de Protección y Defensa del Consumidor</p>
-            <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+            <h1 className="mt-3 text-balance text-4xl font-medium tracking-[-0.02em] text-ink sm:text-5xl">
               Libro de Reclamaciones
             </h1>
             <p className="mt-4 text-pretty text-base leading-relaxed text-ink-2 sm:text-lg">

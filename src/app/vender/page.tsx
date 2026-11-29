@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { Icon, WhatsAppIcon, type IconName } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { LUXCARS_CONFIG } from "@/lib/config";
 import { OG_DEFAULTS, twitterCard } from "@/lib/seo";
@@ -37,10 +37,6 @@ export const metadata: Metadata = {
   twitter: twitterCard(OG_TITLE, OG_DESCRIPTION),
 };
 
-const WA = `https://wa.me/${LUXCARS_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
-  "Hola Luxcars, quiero tasar mi auto y conocer la consignación sin exclusividad.",
-)}`;
-
 const PROMESAS: { icon: IconName; title: string; text: string }[] = [
   { icon: "fileCheck", title: "Sin exclusividad", text: "Puedes retirarlo o venderlo por tu cuenta cuando quieras." },
   { icon: "key", title: "Lo sigues manejando", text: "El auto se queda contigo. Solo coordinamos las visitas." },
@@ -69,7 +65,7 @@ export default function VenderPage() {
       <Navbar />
       <main id="contenido" className="w-full flex-1">
         {/* Portada */}
-        <section className="relative isolate flex min-h-[70svh] w-full items-end overflow-hidden bg-void pt-[var(--lux-nav-h)]">
+        <section className="on-dark relative isolate flex min-h-[70svh] w-full items-end overflow-hidden bg-void pt-[var(--lux-nav-h)]">
           <Image
             src="/images/portadas/vender-range-rover-casa.webp"
             alt="Range Rover Sport negra estacionada frente al garaje de una casa moderna"
@@ -78,52 +74,46 @@ export default function VenderPage() {
             sizes="100vw"
             className="-z-20 object-cover object-[66%_62%]"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-void via-void/55 to-void/10" />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-48 bg-gradient-to-b from-void/80 to-transparent"
-          />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-black/60 to-transparent" />
+          <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-black/55 to-transparent lg:w-1/2" />
           <div className="container-lux relative pb-12 pt-20 sm:pb-16">
             {/* El h1 abarca la etiqueta y el titular: la etiqueta lleva la búsqueda y
                 el titular, la frase de marca. Se ve igual; Google lee las dos. */}
             <h1>
-              <span className="eyebrow">Consignación y tasación de autos en Lima</span>{" "}
-              <span className="mt-3 block max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Vende tu auto <span className="display-accent">sin dejar de usarlo</span>
+              <span className="eyebrow !text-white/75">Consignación y tasación de autos en Lima</span>{" "}
+              <span className="mt-5 block max-w-3xl text-balance display-serif text-5xl leading-[1.0] text-ink sm:text-6xl lg:text-[5.25rem]">
+                Vende tu auto sin dejar de usarlo
               </span>
             </h1>
-            <p className="mt-4 max-w-xl text-pretty text-base text-ink-2 sm:text-lg">
+            <p className="mt-6 max-w-lg text-pretty text-[17px] leading-[1.65] text-ink-2">
               Vende tu auto usado, tu camioneta o tu carro de lujo en Lima: lo tasamos gratis, lo publicamos en consignación, filtramos compradores y cerramos la venta. Sin contrato de exclusividad.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
               <Button href="/cuenta/vender" variant="accent" size="lg" data-ga-cta="vender_portada_publicar">Publicar mi auto</Button>
               <Button href="#tasacion" variant="secondary" size="lg" data-ga-cta="vender_portada_tasar">Tasar mi auto gratis</Button>
-              <Button href={WA} variant="whatsapp" size="lg" data-ga-cta="vender_portada_whatsapp">
-                <WhatsAppIcon size={18} />
-                WhatsApp
-              </Button>
             </div>
           </div>
         </section>
 
-        <Section tone="bg" padding="tight">
-          <ul className="grid gap-px overflow-hidden rounded-[22px] border border-white/[0.07] bg-line sm:grid-cols-3">
+        {/* Banda de tres promesas con peso: celdas altas separadas por
+            filetes verticales y titular grande. Sin iconos ni tarjetas. */}
+        <Section tone="void" padding="none" className="border-b border-line">
+          <ul className="grid sm:grid-cols-3 sm:divide-x sm:divide-line">
             {PROMESAS.map((p) => (
-              <li key={p.title} className="flex gap-4 bg-surface p-5 sm:p-6">
+              <li key={p.title} className="border-b border-line py-8 last:border-b-0 sm:border-b-0 sm:px-10 sm:py-14 sm:first:pl-0 sm:last:pr-0">
                 <span className="icon-lux">
-                  <Icon name={p.icon} size={22} />
+                  <Icon name={p.icon} size={20} />
                 </span>
-                <span>
-                  <span className="block font-semibold text-ink">{p.title}</span>
-                  <span className="mt-1 block text-sm text-ink-3">{p.text}</span>
-                </span>
+                <h3 className="mt-5 text-2xl font-medium leading-tight tracking-[-0.02em] text-ink sm:text-3xl">{p.title}</h3>
+                <p className="mt-3 max-w-xs text-[17px] leading-[1.65] text-ink-2">{p.text}</p>
               </li>
             ))}
           </ul>
         </Section>
 
         {/* Tasación (arriba: es la acción principal) */}
-        <Section id="tasacion" tone="void">
+        <Section id="tasacion" tone="bg">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeader eyebrow="Tasación gratuita" title="¿Cuánto vale hoy tu auto?" description="Seis datos y te devolvemos un rango de mercado. Sin compromiso." />
@@ -139,19 +129,19 @@ export default function VenderPage() {
           </div>
         </Section>
 
-        <Section tone="bg">
+        <Section tone="dark">
           <SectionHeader eyebrow="Cómo funciona" title="De la tasación a la transferencia" />
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {PASOS.map((s, i) => (
-              <li key={s.title} className="panel-lux p-6">
-                <div className="flex items-center justify-between">
-                  <span className="icon-lux">
-                    <Icon name={s.icon} size={24} />
-                  </span>
-                  <span className="text-sm font-semibold tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
-                <p className="mt-1.5 text-sm text-ink-3">{s.text}</p>
+              <li key={s.title} className="border-t border-white/25 pt-5">
+                <span className="icon-lux">
+                  <Icon name={s.icon} size={20} />
+                </span>
+                <h3 className="mt-4 text-xl font-medium leading-snug text-ink">
+                  <span className="mr-2 tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+                  {s.title}
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-ink-2">{s.text}</p>
               </li>
             ))}
           </ol>

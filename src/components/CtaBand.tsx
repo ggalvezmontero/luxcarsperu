@@ -18,14 +18,13 @@ export function CtaBand({
 }) {
   const href = `https://wa.me/${LUXCARS_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
   return (
-    <div className="glow-lux relative overflow-hidden rounded-[28px] border border-line px-6 py-12 text-center sm:px-10 sm:py-16">
-      <div aria-hidden className="lux-grid-bg absolute inset-0" />
+    <div className="on-dark relative overflow-hidden rounded-2xl bg-[#0a0a0b] px-6 py-14 text-center sm:px-10 sm:py-20">
       <div className="relative mx-auto max-w-2xl">
-        <h2 className="text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h2 className="text-balance display-serif text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-[3.5rem]">
           {title}
         </h2>
-        <p className="mt-4 text-pretty text-base text-ink-2 sm:text-lg">{text}</p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <p className="mt-5 text-pretty text-[17px] leading-[1.65] text-ink-2">{text}</p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
           <Button href={href} variant="whatsapp" size="lg" data-ga-cta="banda_cierre_whatsapp">
             <WhatsAppIcon size={20} />
             Escribir por WhatsApp

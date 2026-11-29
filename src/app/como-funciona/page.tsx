@@ -74,7 +74,7 @@ export default function ComoFuncionaPage() {
       <BreadcrumbJsonLd items={[{ nombre: "Cómo funciona", ruta: "/como-funciona" }]} />
       <Navbar />
       <main id="contenido" className="w-full flex-1">
-        <section className="relative isolate w-full overflow-hidden bg-void pt-[calc(var(--lux-nav-h)+3rem)] pb-12 sm:pt-[calc(var(--lux-nav-h)+4rem)] sm:pb-16">
+        <section className="on-dark relative isolate flex min-h-[64svh] w-full items-end overflow-hidden bg-void pt-[var(--lux-nav-h)]">
           <Image
             src="/images/portadas/como-funciona-auto-carretera-costera.webp"
             alt="Auto negro con los faros encendidos avanzando por una carretera costera al atardecer"
@@ -83,44 +83,43 @@ export default function ComoFuncionaPage() {
             sizes="100vw"
             className="-z-20 object-cover object-[60%_55%]"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-void/75 via-void/40 to-void" />
-          <div className="container-lux relative">
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-black/60 to-transparent" />
+          <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-black/55 to-transparent lg:w-1/2" />
+          <div className="container-lux relative pb-12 pt-20 sm:pb-16">
             {/* El h1 abarca la etiqueta y el titular: la etiqueta lleva la búsqueda y
                 el titular, la frase de marca. Se ve igual; Google lee las dos. */}
             <h1>
-              <span className="eyebrow">Cómo importar un auto a Perú</span>{" "}
-              <span className="mt-3 block max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                De Miami a tu cochera <span className="display-accent">en seis pasos</span>
+              <span className="eyebrow !text-white/75">Cómo importar un auto a Perú</span>{" "}
+              <span className="mt-5 block max-w-3xl text-balance display-serif text-5xl leading-[1.0] text-ink sm:text-6xl lg:text-[5.25rem]">
+                De Miami a tu cochera en seis pasos
               </span>
             </h1>
-            <p className="mt-4 max-w-xl text-pretty text-base text-ink-2 sm:text-lg">
+            <p className="mt-6 max-w-lg text-pretty text-[17px] leading-[1.65] text-ink-2">
               Cada hito queda documentado y lo recibes por WhatsApp. Sin sorpresas al final.
             </p>
           </div>
         </section>
 
-        <Section tone="bg">
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Section tone="void">
+          <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {PASOS.map((p, i) => (
-              <li key={p.title} className="group flex flex-col overflow-hidden panel-lux">
-                <div className="relative aspect-[16/10] w-full bg-surface-2">
+              <li key={p.title} className="flex flex-col">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-2">
                   {p.foto ? (
-                    <Image src={p.foto.src} alt={p.foto.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <Image src={p.foto.src} alt={p.foto.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(70%_60%_at_50%_40%,#2a2a2f_0%,#121214_100%)] text-silver-bright">
+                    <div className="absolute inset-0 flex items-center justify-center bg-surface-2 text-ink-4">
                       <Icon name={p.icon} size={48} strokeWidth={1.25} />
                     </div>
                   )}
-                  <span className="absolute left-3 top-3 rounded-full bg-void/70 px-2.5 py-1 text-[11px] font-semibold text-silver-bright backdrop-blur">
-                    {p.day}
-                  </span>
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-semibold tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="text-lg font-semibold text-ink">{p.title}</h3>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-3">{p.text}</p>
+                <div className="flex flex-1 flex-col pt-4">
+                  <p className="text-sm tabular-nums text-ink-4">
+                    {String(i + 1).padStart(2, "0")} · {p.day}
+                  </p>
+                  <h3 className="mt-1 text-xl font-medium tracking-[-0.01em] text-ink sm:text-2xl">{p.title}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.6] text-ink-3">{p.text}</p>
                   {p.foto?.credito ? (
                     <CreditoFoto
                       credito={p.foto.credito.autor}
@@ -135,15 +134,15 @@ export default function ComoFuncionaPage() {
           </ol>
         </Section>
 
-        <Section tone="void">
+        <Section tone="bg">
           <SectionHeader eyebrow="Plazos" title="Dos planes de entrega" description="El tramo marítimo depende del calendario de naves; por eso damos un rango, no una fecha." />
           <div className="mt-10 grid gap-4 lg:grid-cols-2">
             {PLANES.map((p) => {
               const w = deliveryWindows[p.key];
               return (
-                <article key={p.key} className={`rounded-[22px] border p-6 sm:p-8 ${p.destacado ? "border-silver/50 bg-surface-2" : "border-line bg-surface"}`}>
+                <article key={p.key} className={`rounded-2xl border p-6 sm:p-8 ${p.destacado ? "border-ink bg-white" : "border-line bg-white"}`}>
                   <div className="flex items-center justify-between">
-                    <p className="eyebrow">{w.label}</p>
+                    <p className="text-sm font-medium text-ink-3">{w.label}</p>
                     {p.destacado ? <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold text-void">Recomendado</span> : null}
                   </div>
                   <p className="mt-3 text-4xl font-semibold tabular-nums tracking-tight text-ink">
@@ -156,12 +155,14 @@ export default function ComoFuncionaPage() {
           </div>
         </Section>
 
-        <Section tone="bg">
+        <Section tone="dark">
           <SectionHeader eyebrow="Incluido" title="Todo lo que cubre el servicio" />
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid border-t border-line sm:grid-cols-2 sm:gap-x-12">
             {INCLUYE.map((i) => (
-              <li key={i.text} className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 text-sm text-ink-2">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-silver-bright"><Icon name={i.icon} size={18} /></span>
+              <li key={i.text} className="flex items-center gap-4 border-b border-line py-4 text-lg font-medium text-ink">
+                <span className="icon-lux !h-10 !w-10 shrink-0">
+                  <Icon name={i.icon} size={18} />
+                </span>
                 {i.text}
               </li>
             ))}
@@ -175,8 +176,8 @@ export default function ComoFuncionaPage() {
         </Section>
 
         <BrandsMarquee />
-        <FAQSection limite={6} tone="void" />
-        <Section tone="bg" padding="tight">
+        <FAQSection limite={6} tone="bg" />
+        <Section tone="void" padding="tight">
           <CtaBand />
         </Section>
       </main>

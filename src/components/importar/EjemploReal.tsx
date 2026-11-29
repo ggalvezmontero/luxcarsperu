@@ -7,8 +7,8 @@ import { formatCurrency, formatRate } from "@/lib/utils";
 import { Button } from "../Button";
 import { CreditoFoto } from "../CreditoFoto";
 import { Badge } from "../ui/Badge";
-import { Icon } from "../ui/Icon";
 import { Section, SectionHeader } from "../ui/Section";
+import { Icon } from "../ui/Icon";
 
 /**
  * Un caso real resuelto con el motor de precios, para que /importar enseñe
@@ -42,8 +42,8 @@ export async function EjemploReal() {
 
       <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col">
-          <div className="relative overflow-hidden panel-lux">
-            <div className="relative aspect-[4/3] w-full bg-surface-2">
+          <div className="relative">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-2">
               {v.imageSrc ? (
                 <Image src={v.imageSrc} alt={v.imageAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               ) : null}
@@ -52,8 +52,8 @@ export async function EjemploReal() {
                 <Badge onPhoto>{e.vehicleCategory.label}</Badge>
               </div>
             </div>
-            <div className="p-5">
-              <h3 className="text-xl font-semibold text-ink">{v.name}</h3>
+            <div className="pt-4">
+              <h3 className="text-xl font-medium text-ink">{v.name}</h3>
               <p className="mt-1 text-sm text-ink-3">
                 Plan {e.planConfig.label}, {e.planConfig.timelineLabel}. Origen {e.origin === "originario-usa" ? "EE.UU." : "fuera de EE.UU."}: ad valorem {formatRate(e.adValoremRate)}.
               </p>
@@ -85,7 +85,7 @@ export async function EjemploReal() {
             </ul>
             <div className="mt-3 flex flex-col gap-2 rounded-2xl bg-surface-2 px-4 py-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-3">Puesto en Lima, con placas</p>
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-3">Puesto en Lima, con placas</p>
                 <p className="mt-1 text-xs text-ink-4">Percepción del IGV aparte: {formatCurrency(e.percepcion)}, recuperable.</p>
               </div>
               <p className="text-2xl font-semibold tabular-nums tracking-tight text-ink sm:text-3xl">{formatCurrency(e.finalEstimate)}</p>
@@ -94,14 +94,13 @@ export async function EjemploReal() {
               Tasas aplicadas: ad valorem {formatRate(e.adValoremRate)}, ISC {formatRate(e.iscRate)}, IGV e IPM 18% en cascada sobre el CIF, percepción {formatRate(e.percepcionRate)}. Servicio con IGV incluido.
             </p>
           </div>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
             <Button href="/calculadora" variant="accent" data-ga-cta="importar_caso_calculadora">
               <Icon name="calculator" size={16} />
               Calcular el tuyo
             </Button>
             <Button href={rutaModelo(v.id)} variant="secondary" data-ga-cta="importar_caso_modelo">
               Ver el detalle del modelo
-              <Icon name="arrowRight" size={16} />
             </Button>
           </div>
         </div>

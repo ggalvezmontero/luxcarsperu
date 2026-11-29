@@ -3,6 +3,11 @@
  * Comprueba que src/lib/brandPalette.ts no se haya desincronizado de los tokens
  * de src/app/globals.css.
  *
+ * TEMA CLARO (2026-11-28): los tokens de `@theme` son ahora la interfaz CLARA y
+ * brandPalette describe la identidad OSCURA (OG y PDF). La paleta oscura vive en
+ * el bloque `@utility on-dark { ... }` de globals.css, asi que la comparacion se
+ * hace contra ESE bloque, no contra `@theme`.
+ *
  * POR QUE EXISTE: la UI usa los colores solo por token, pero hay dos
  * consumidores que corren fuera del navegador y no ven las variables CSS — la
  * imagen social de next/og (satori resuelve estilos inline) y la exportacion a
@@ -23,11 +28,24 @@ const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(join(raiz, "src/app/globals.css"), "utf8");
 const ts = readFileSync(join(raiz, "src/lib/brandPalette.ts"), "utf8");
 
+// Solo el bloque `@utility on-dark { ... }` (la paleta oscura).
+const bloque = css.match(/@utility\s+on-dark\s*\{([\s\S]*?)\n\}/);
+if (!bloque) {
+  console.error("No se encontro el bloque @utility on-dark en globals.css.");
+  process.exit(1);
+}
+
 // --color-nombre: #RRGGBB;
 const tokens = new Map();
-for (const m of css.matchAll(/--(color-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
-  tokens.set(m[1], m[2].toUpperCase());
-}
+const leer = (texto) => {
+  for (const m of texto.matchAll(/--(color-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
+    tokens.set(m[1], m[2].toUpperCase());
+  }
+};
+// Primero `@theme` (los tokens que no cambian con el tema, como el oro) y
+// encima el bloque on-dark, que manda para todo lo que tiene version oscura.
+leer(css.match(/@theme\s*\{([\s\S]*?)\n\}/)?.[1] ?? "");
+leer(bloque[1]);
 
 // /** --color-nombre */ clave: "#RRGGBB",
 const entradas = [

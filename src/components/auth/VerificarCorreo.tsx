@@ -40,7 +40,7 @@ const ESTILOS = {
     etiqueta: "block text-sm text-ink-2",
     campo: "field-lux mt-1.5 text-center text-xl tracking-[0.4em] tabular-nums",
     boton:
-      "mt-6 inline-flex min-h-13 w-full items-center justify-center rounded-full bg-[linear-gradient(180deg,#FFFFFF_0%,#D9D9DE_45%,#A9A9B1_100%)] px-7 text-[15px] font-semibold text-void ring-1 ring-inset ring-white/60 transition-all hover:bg-[linear-gradient(180deg,#FFFFFF_0%,#E8E8EC_45%,#BEBEC6_100%)] disabled:pointer-events-none disabled:opacity-45",
+      "mt-6 inline-flex min-h-13 w-full items-center justify-center rounded-full bg-ink px-7 text-[15px] font-semibold text-void shadow-[0_10px_30px_rgba(17,17,20,0.18)] transition-all hover:bg-silver-bright disabled:pointer-events-none disabled:opacity-45",
     aviso: "mt-4 rounded-2xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger",
     nota: "mt-4 rounded-2xl border border-ok/30 bg-ok/10 px-4 py-3 text-sm text-ink",
     enlaces: "mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-3",

@@ -10,7 +10,7 @@ import { LUXCARS_CONFIG } from "@/lib/config";
 export function SinCuentas() {
   return (
     <Section tone="bg" padding="tight">
-      <div className="mx-auto max-w-xl rounded-[22px] border border-warn/30 bg-warn/5 p-6 text-center">
+      <div className="mx-auto max-w-xl rounded-2xl border border-warn/30 bg-warn/5 p-6 text-center">
         <p className="text-lg font-semibold text-ink">Las cuentas todavía no están activas</p>
         <p className="mt-2 text-sm text-ink-3">
           Este despliegue no tiene base de datos configurada. Escríbenos por WhatsApp y te atendemos igual.

@@ -155,7 +155,7 @@ export function ContactSection() {
   };
 
   return (
-    <Section id="contact" tone="bg">
+    <Section id="contact" tone="surface">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SectionHeader
@@ -163,47 +163,47 @@ export function ContactSection() {
             title="Hablemos de tu próximo auto"
             description="Te respondemos el mismo día por WhatsApp. Sin compromiso."
           />
-          <ul className="mt-8 space-y-3">
-            <li>
+          <ul className="mt-8 divide-y divide-line border-y border-line">
+            <li className="flex items-start gap-4 py-5">
+              <span className="icon-lux !h-10 !w-10 shrink-0">
+                <Icon name="phone" size={18} />
+              </span>
+              <div>
+              <p className="text-sm text-ink-4">WhatsApp</p>
               <a
                 href={`https://wa.me/${contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-ga-cta="contacto_whatsapp_directo"
-                className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+                className="mt-1 inline-block text-lg font-medium text-ink underline-offset-4 hover:underline"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-whatsapp/15 text-whatsapp">
-                  <WhatsAppIcon size={22} />
-                </span>
-                <span>
-                  <span className="block text-sm text-ink-3">WhatsApp</span>
-                  <span className="block font-semibold text-ink">{contact.phone}</span>
-                </span>
+                {contact.phone}
               </a>
+              </div>
             </li>
-            <li>
+            <li className="flex items-start gap-4 py-5">
+              <span className="icon-lux !h-10 !w-10 shrink-0">
+                <Icon name="mail" size={18} />
+              </span>
+              <div>
+              <p className="text-sm text-ink-4">Correo</p>
               <a
                 href={`mailto:${contact.email}`}
                 data-ga-cta="contacto_correo"
-                className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+                className="mt-1 inline-block text-lg font-medium text-ink underline-offset-4 hover:underline"
               >
-                <span className="icon-lux">
-                  <Icon name="mail" size={22} />
-                </span>
-                <span>
-                  <span className="block text-sm text-ink-3">Correo</span>
-                  <span className="block font-semibold text-ink">{contact.email}</span>
-                </span>
+                {contact.email}
               </a>
+              </div>
             </li>
-            <li className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
-              <span className="icon-lux">
-                <Icon name="mapPin" size={22} />
+            <li className="flex items-start gap-4 py-5">
+              <span className="icon-lux !h-10 !w-10 shrink-0">
+                <Icon name="mapPin" size={18} />
               </span>
-              <span>
-                <span className="block text-sm text-ink-3">Oficina</span>
-                <span className="block font-semibold text-ink">{contact.address}</span>
-              </span>
+              <div>
+              <p className="text-sm text-ink-4">Oficina</p>
+              <p className="mt-1 text-lg font-medium text-ink">{contact.address}</p>
+              </div>
             </li>
           </ul>
         </div>

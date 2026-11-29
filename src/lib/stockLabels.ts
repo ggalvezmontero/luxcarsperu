@@ -29,3 +29,13 @@ export const CATEGORY_LABEL: Record<Vehicle["category"], string> = {
   ev: "Eléctrico",
   phev: "Híbrido enchufable",
 };
+
+/**
+ * Marca como nombre propio para mostrar ("MAZDA" → "Mazda"). Las siglas de
+ * tres letras o menos (BMW, KIA, RAM) se quedan en mayúsculas. El dato en la
+ * base no cambia.
+ */
+export function nombreMarca(brand: string): string {
+  const b = brand.trim();
+  return b.length > 3 && b === b.toUpperCase() ? b.charAt(0) + b.slice(1).toLowerCase() : b;
+}

@@ -21,14 +21,13 @@ export function CalculatorTeaser({
 }) {
   const e = caso?.estimate;
   return (
-    <Section id="calculator" tone="void">
+    <Section id="calculator" tone="dark">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
         <div>
-          <p className="eyebrow">Calculadora pública</p>
-          <h2 className="mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl">
+          <h2 className="display-serif text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-[3.5rem]">
             ¿Cuánto cuesta importar tu auto?
           </h2>
-          <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-ink-2 sm:text-lg">
+          <p className="mt-4 max-w-xl text-pretty text-[17px] leading-[1.65] text-ink-2">
             Cuatro datos y ves el costo puesto en Lima al instante: flete, seguro, tributos SUNAT y nuestro
             servicio, en una sola cifra. Sin dejar tu correo.
           </p>
@@ -45,7 +44,7 @@ export function CalculatorTeaser({
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
             <Button href="/calculadora" variant="accent" size="lg" data-ga-cta="portada_calculadora_abrir">
               <Icon name="calculator" size={18} />
               Abrir la calculadora
@@ -63,7 +62,7 @@ export function CalculatorTeaser({
                 {caso.v.imageSrc ? (
                   <Image src={caso.v.imageSrc} alt={caso.v.imageAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                 ) : null}
-                <span className="absolute left-3 top-3 rounded-full bg-void/70 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-silver-bright backdrop-blur">
+                <span className="on-dark absolute left-3 top-3 rounded-full bg-void/70 px-2.5 py-1 text-xs font-medium text-silver-bright backdrop-blur">
                   Caso resuelto
                 </span>
               </div>
@@ -83,9 +82,8 @@ export function CalculatorTeaser({
                   {e.condition === "nuevo" ? "Nuevo" : "Usado"} · plan {e.planConfig.label}, {e.planConfig.timelineLabel}. Percepción del IGV aparte:{" "}
                   {formatCurrency(e.percepcion)}, recuperable.
                 </p>
-                <Button href={rutaModelo(caso.v.id)} variant="ghost" size="sm" className="mt-3 -ml-2" data-ga-cta="portada_calculadora_caso">
+                <Button href={rutaModelo(caso.v.id)} variant="secondary" size="sm" className="mt-3" data-ga-cta="portada_calculadora_caso">
                   Ver el desglose completo
-                  <Icon name="arrowRight" size={14} />
                 </Button>
               </div>
             </div>

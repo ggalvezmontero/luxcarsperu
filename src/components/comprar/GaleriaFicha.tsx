@@ -50,7 +50,7 @@ export function GaleriaFicha({
         <ul
           ref={pista}
           onScroll={alDesplazar}
-          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-[22px] border border-white/[0.07]"
+          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-2xl border border-line"
           aria-label={`Fotos de ${titulo}`}
         >
           {fotos.map((f, i) => (
@@ -75,7 +75,7 @@ export function GaleriaFicha({
         </ul>
         <div className="pointer-events-none absolute left-4 right-4 top-4 flex flex-wrap gap-2">{children}</div>
         {fotos.length > 1 ? (
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-void/70 px-2.5 py-1 text-[11px] font-medium tabular-nums text-silver-bright backdrop-blur">
+          <span className="on-dark absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-void/70 px-2.5 py-1 text-[11px] font-medium tabular-nums text-silver-bright backdrop-blur">
             <Icon name="images" size={14} />
             {actual + 1} / {fotos.length}
           </span>
@@ -85,7 +85,7 @@ export function GaleriaFicha({
       {/* ---------- Escritorio: mosaico ---------- */}
       <div
         className={cn(
-          "relative hidden gap-2 overflow-hidden rounded-[22px] border border-white/[0.07] lg:grid",
+          "relative hidden gap-2 overflow-hidden rounded-2xl border border-line lg:grid",
           laterales.length >= 2 ? "lg:grid-cols-4 lg:grid-rows-2" : "lg:grid-cols-1",
         )}
       >
@@ -126,7 +126,7 @@ export function GaleriaFicha({
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                   {ultima ? (
-                    <span className="absolute inset-0 flex items-center justify-center bg-void/60 text-base font-semibold text-ink backdrop-blur-[2px]">
+                    <span className="on-dark absolute inset-0 flex items-center justify-center bg-void/60 text-base font-semibold text-ink backdrop-blur-[2px]">
                       +{ocultas}
                     </span>
                   ) : null}
@@ -139,7 +139,7 @@ export function GaleriaFicha({
           <button
             type="button"
             onClick={() => setAbierta(0)}
-            className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-void/70 px-4 py-2 text-sm font-medium text-ink backdrop-blur transition-colors hover:bg-void/90"
+            className="on-dark absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full border border-line bg-void/70 px-4 py-2 text-sm font-medium text-ink backdrop-blur transition-colors hover:bg-void/90"
           >
             <Icon name="images" size={16} />
             Ver las {fotos.length} fotos
@@ -202,7 +202,7 @@ function Visor({
         if (e.target === e.currentTarget) onCerrar();
       }}
       aria-label={`Fotos de ${titulo}`}
-      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-black/95 p-0 text-ink backdrop:bg-black/80"
+      className="on-dark fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-black/95 p-0 text-ink backdrop:bg-black/80"
     >
       <div className="flex h-full w-full flex-col">
         <div className="flex items-center justify-between px-4 py-3 sm:px-6">
@@ -216,7 +216,7 @@ function Visor({
           <button
             type="button"
             onClick={onCerrar}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-ink transition-colors hover:bg-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-2 text-ink transition-colors hover:bg-surface-3"
             aria-label="Cerrar"
           >
             <Icon name="close" size={18} />
@@ -237,7 +237,7 @@ function Visor({
               <button
                 type="button"
                 onClick={() => ir(-1)}
-                className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-void/70 text-ink backdrop-blur transition-colors hover:bg-void sm:left-6"
+                className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-void/70 text-ink backdrop-blur transition-colors hover:bg-void sm:left-6"
                 aria-label="Foto anterior"
               >
                 <Icon name="chevronRight" size={20} className="rotate-180" />
@@ -245,7 +245,7 @@ function Visor({
               <button
                 type="button"
                 onClick={() => ir(1)}
-                className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-void/70 text-ink backdrop-blur transition-colors hover:bg-void sm:right-6"
+                className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-void/70 text-ink backdrop-blur transition-colors hover:bg-void sm:right-6"
                 aria-label="Foto siguiente"
               >
                 <Icon name="chevronRight" size={20} />
