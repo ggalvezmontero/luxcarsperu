@@ -99,6 +99,24 @@ function precioEnOrigen(v: ImportableTrendingVehicle): string {
     : `${formatCurrency(v.priceMinUsd)} – ${formatCurrency(v.priceMaxUsd)}`;
 }
 
+/* Prueba de CTR (4 dic 2026, medir el 18 dic y el 1 ene). Search Console:
+   estas cinco fichas suman ~3 700 impresiones al mes en búsquedas tipo
+   "<modelo> precio perú", en posición 3-6, con 0,5-1,5 % de clics. El 55 % de
+   las impresiones del sitio salen dentro de la respuesta de IA de Google, que
+   ya da UNA cifra citándonos: el título de control repite esa cifra y no da
+   motivo para entrar. La variante promete lo que la IA no muestra (el rango
+   por versión, los soles y el desglose línea por línea) con el nombre corto
+   que la gente escribe ("corvette z06", no "Chevrolet Corvette Z06 Coupé
+   2026"). El resto de fichas queda con el título de control para comparar.
+   Si la variante no mejora el CTR, borrar este mapa y vuelve el control. */
+const PRUEBA_CTR: Record<string, string> = {
+  "chevrolet-corvette-z06": "Corvette Z06",
+  "cadillac-escalade-luxury": "Cadillac Escalade",
+  "toyota-tacoma-trd": "Toyota Tacoma TRD Pro",
+  "toyota-tundra-trd": "Toyota Tundra TRD Pro",
+  "tesla-cybertruck": "Tesla Cybertruck",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { modelo } = await params;
   const datos = await leerModelo(modelo);
@@ -112,14 +130,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
      ficha salía en posición 4-6 con 1-2 % de clics porque el título no
      llevaba el número y se cortaba en móvil. El precio puesto en Lima va
      primero y corto, para que se vea entero en el celular. */
-  const title =
+  let title =
     evaluacion.kind === "ready"
       ? `${v.name} en Perú: ${formatCurrency(evaluacion.estimate.finalEstimate)} puesto en Lima`
       : `Importar ${v.name} a Perú: precio y requisitos`;
-  const description =
+  let description =
     evaluacion.kind === "ready"
       ? `${formatCurrency(v.calculator.priceUsd)} en Estados Unidos, cerca de ${formatCurrency(evaluacion.estimate.finalEstimate)} en Lima con placas. Cuánto paga ${conArticulo(v)} de flete, SUNAT y servicio, y cómo te lo importamos a pedido.`
       : `Qué hace falta para importar ${conArticulo(v)} desde Estados Unidos a Perú: precio de referencia, tributos SUNAT y condiciones.`;
+  const corto = PRUEBA_CTR[v.id];
+  if (corto && evaluacion.kind === "ready") {
+    const bajo = cotizarEjemplo(v, currentYearInLima(), v.priceMinUsd);
+    const minimo = bajo.kind === "ready" ? bajo.estimate.finalEstimate : null;
+    const maximo = evaluacion.estimate.finalEstimate;
+    // En miles para que el título entero quepa en el celular (~60 caracteres).
+    const miles = (n: number) => Math.round(n / 1000);
+    const rango =
+      minimo !== null && miles(minimo) < miles(maximo)
+        ? `USD ${miles(minimo)} a ${miles(maximo)} mil`
+        : `USD ${miles(maximo)} mil`;
+    title = `Precio ${corto} en Perú: ${rango} con placas`;
+    description = `Cuánto cuesta cada versión puesta en Lima, en dólares y en soles: tributos SUNAT, flete y el efectivo para el despacho, línea por línea. Te lo importamos a pedido.`;
+  }
   const ogTitle = `${title} | ${brandName}`;
   const imagen = v.imageSrc ? { url: v.imageSrc, alt: v.imageAlt } : OG_IMAGE;
 
