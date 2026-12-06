@@ -4,11 +4,7 @@ import { MetaPixel } from "@/components/MetaPixel";
 import { ScrollPrevention } from "@/components/ScrollPrevention";
 import { SkipLink } from "@/components/SkipLink";
 import { BRAND_THEME_COLOR, LUXCARS_CONFIG } from "@/lib/config";
-import {
-  autoDealerSchema,
-  faqSchema,
-  websiteSchema,
-} from "@/lib/structuredData";
+import { autoDealerSchema, websiteSchema } from "@/lib/structuredData";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
@@ -145,9 +141,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Un solo bloque JSON-LD con los tres esquemas: es lo que permite que Google
-  // muestre a Luxcars como negocio local con dirección, servicios y preguntas.
-  const jsonLd = [autoDealerSchema(), websiteSchema(), faqSchema()];
+  // Negocio y sitio en todas las páginas. El FAQPage NO va aquí: describe
+  // preguntas que solo se ven completas en /faq, y Google pide que el marcado
+  // coincida con lo visible en cada URL (auditoría SEO del 5 dic 2026: las 19
+  // preguntas salían en las fichas, donde no se ve ninguna). Vive en /faq.
+  const jsonLd = [autoDealerSchema(), websiteSchema()];
 
   return (
     <html lang="es-PE">

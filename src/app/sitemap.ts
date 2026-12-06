@@ -12,8 +12,14 @@ const BASE = LUXCARS_CONFIG.contact.website;
 /**
  * Sin esto el sitemap se genera una sola vez en el build y un auto publicado
  * desde el portal no entra hasta el siguiente despliegue. Una vez al día
- * basta: Google llega antes a un auto nuevo por el enlace desde /comprar, y
- * así las fechas `lastModified` de las páginas fijas no cambian cada hora.
+ * basta: Google llega antes a un auto nuevo por el enlace desde /comprar.
+ *
+ * `lastModified` solo donde la fecha es REAL (guías: su revisión; stock: su
+ * publicación). Antes las páginas fijas, los modelos y las marcas llevaban la
+ * hora del build: 57 de 69 URLs con la misma fecha (auditoría SEO del 5 dic
+ * 2026). Google usa lastmod solo si es consistentemente exacto, así que las
+ * fechas falsas le restaban valor también a las verdaderas. Sin fecha conocida,
+ * mejor no declarar ninguna.
  */
 export const revalidate = 86400;
 
@@ -48,29 +54,27 @@ async function fichasDelStock(): Promise<MetadataRoute.Sitemap> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const ahora = new Date();
-
   const fijas: MetadataRoute.Sitemap = [
-    { url: `${BASE}/`, lastModified: ahora, changeFrequency: "weekly", priority: 1 },
+    { url: `${BASE}/`, changeFrequency: "weekly", priority: 1 },
     // Una URL por línea de negocio: son las páginas que capturan la búsqueda
     // comercial ("comprar auto de lujo en Lima", "importar auto de EE. UU.",
     // "vender mi auto en consignación"), no solo la de importación.
-    { url: `${BASE}/comprar`, lastModified: ahora, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/importar`, lastModified: ahora, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/comprar`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/importar`, changeFrequency: "monthly", priority: 0.9 },
     // La calculadora en su propia URL: responde "calculadora importación de
     // autos Perú", que como ancla de la portada no tenía página.
-    { url: `${BASE}/calculadora`, lastModified: ahora, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/vender`, lastModified: ahora, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/escaneo`, lastModified: ahora, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/como-funciona`, lastModified: ahora, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/calculadora`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/vender`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/escaneo`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/como-funciona`, changeFrequency: "monthly", priority: 0.8 },
     // Hoja de ruta del cliente a pedido (pasos, pagos, firmas): la versión web
     // del PDF que el asesor deja después de la cita.
-    { url: `${BASE}/importar/ruta`, lastModified: ahora, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/faq`, lastModified: ahora, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/terminos`, lastModified: ahora, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/privacidad`, lastModified: ahora, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/cookies`, lastModified: ahora, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/libro-de-reclamaciones`, lastModified: ahora, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/importar/ruta`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/faq`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/terminos`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/privacidad`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/cookies`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/libro-de-reclamaciones`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   // Cada ejemplo que se puede cotizar entra con SU página (`/importar/<id>`):
@@ -82,7 +86,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { vehiculos: ejemplos } = await getImportExamples();
   const vehiculos: MetadataRoute.Sitemap = ejemplos.filter(tienePaginaPropia).map((v) => ({
     url: `${BASE}${rutaModelo(v.id)}`,
-    lastModified: ahora,
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
@@ -90,14 +93,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Una página por marca: "[marca] en Perú" / "[marca] precio Perú".
   const marcas: MetadataRoute.Sitemap = MARCAS_IMPORTABLES.map((m) => ({
     url: `${BASE}${rutaMarca(m.nombre)}`,
-    lastModified: ahora,
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
 
   // Las guías: una por búsqueda informativa (costo, requisitos, arancel, ISC).
   const guias: MetadataRoute.Sitemap = [
-    { url: `${BASE}/guias`, lastModified: ahora, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/guias`, changeFrequency: "monthly", priority: 0.7 },
     ...GUIAS.map((g) => ({
       url: `${BASE}${rutaGuia(g.slug)}`,
       // La fecha real de la última revisión del contenido, no la del despliegue.

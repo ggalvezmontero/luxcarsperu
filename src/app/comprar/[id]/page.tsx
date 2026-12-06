@@ -45,9 +45,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!v) return { title: "Vehículo no encontrado" };
 
   const title = `${v.title} · Stock en Lima`;
-  const description =
-    v.description ??
-    `${v.brand} ${v.model} ${v.year}, ${formatNumber(v.mileageKm)} km. ${isConsignment(v) ? "En consignación, disponible en Lima." : "Disponible en San Isidro, Lima."}`;
+  // La descripción del portal es texto libre (saltos de línea, viñetas con
+  // emojis): como meta description salía cortada en "✅ Año: 2024 ✅…". Va
+  // la ficha en una línea y, detrás, la primera frase del texto del vendedor.
+  const datos = `${v.title}, ${formatNumber(v.mileageKm)} km${v.price !== null ? `, ${formatCurrency(v.price, "en-US", v.currency)}` : ""}. ${isConsignment(v) ? "En consignación, disponible en Lima." : "Disponible en San Isidro, Lima."}`;
+  const primeraLinea = v.description
+    ?.split(/\n/)
+    .map((l) => l.replace(/[\u2600-\u27BF\u{1F300}-\u{1FAFF}\uFE0F]/gu, "").trim())
+    .find(Boolean);
+  const description = primeraLinea ? `${datos} ${primeraLinea}` : datos;
   // Open Graph y Twitter repiten el <title> completo (con la plantilla del
   // layout) y la misma descripción. La imagen es la foto principal del auto;
   // sin foto, la imagen genérica del sitio.

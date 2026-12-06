@@ -197,9 +197,9 @@ export default function EscaneoPage() {
         { "@type": "Offer", name: "Resto de Lima", price: PRECIO.restoDeLima, priceCurrency: "PEN", url: URL_PAGINA },
       ],
     },
-    // Sin FAQPage propio: el layout ya emite el del sitio en todas las páginas
-    // y dos FAQPage en una misma URL es un error en Search Console. Las
-    // preguntas del escaneo quedan como contenido visible, que es lo que posiciona.
+    // Sin FAQPage: el del sitio vive solo en /faq y Google dejó de mostrar el
+    // resultado enriquecido de preguntas en mayo de 2026. Las preguntas del
+    // escaneo quedan como contenido visible, que es lo que posiciona.
     breadcrumbSchema([
       { nombre: "Inicio", ruta: "/" },
       { nombre: "Escaneo pre-compra", ruta: "/escaneo" },

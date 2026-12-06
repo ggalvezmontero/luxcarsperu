@@ -4,7 +4,7 @@
  * (Article y migas) y arma el `metadata`, para que cada guía solo escriba su
  * contenido.
  *
- * Sin FAQPage: el layout del sitio ya emite uno en todas las páginas.
+ * Sin FAQPage: el del sitio vive solo en /faq.
  */
 
 import type { Metadata } from "next";

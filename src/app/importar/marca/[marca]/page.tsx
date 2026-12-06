@@ -4,7 +4,7 @@
  * calculados y qué hay de esa marca en el stock de Lima.
  *
  * Ver `lib/importExamples/marca.ts` para el porqué. Mismas reglas que la
- * página de modelo: canónica propia, sin FAQPage (el layout ya emite uno), sin
+ * página de modelo: canónica propia, sin FAQPage (solo vive en /faq), sin
  * precio en los datos estructurados y ningún número escrito a mano.
  */
 

@@ -12,9 +12,9 @@
  *     respaldo, igual que en la home y en /importar.
  *   · Canónica propia, entra al sitemap y se enlaza desde /importar, desde la
  *     home y desde las demás páginas de modelo.
- *   · SIN FAQPage propio: el layout ya emite el del sitio en todas las páginas
- *     y dos FAQPage en una URL es un error en Search Console. Las preguntas de
- *     abajo son contenido visible, que es lo que posiciona.
+ *   · SIN FAQPage: el del sitio vive solo en /faq y Google ya no muestra el
+ *     resultado enriquecido de preguntas (mayo 2026). Las preguntas de abajo
+ *     son contenido visible, que es lo que posiciona.
  *   · SIN precio en los datos estructurados: la cifra es un estimado
  *     referencial, no una oferta. Publicarla como `Offer` sería prometerla.
  *

@@ -101,8 +101,7 @@ const REGLAS: { icon: IconName; title: string; text: string }[] = [
 
 /**
  * Preguntas con las palabras exactas con las que la gente busca este servicio.
- * Sin FAQPage propio: el layout raíz ya emite uno y dos en la misma página
- * confunden a Google. Las cifras salen de la configuración, no van a mano.
+ * Sin FAQPage: el del sitio vive solo en /faq. Las cifras salen de la configuración, no van a mano.
  */
 const minimo = formatCurrency(LUXCARS_CONFIG.services.minimumVehiclePrice);
 const PREGUNTAS: { pregunta: string; respuesta: React.ReactNode }[] = [

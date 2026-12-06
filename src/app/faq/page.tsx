@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { LUXCARS_CONFIG } from "@/lib/config";
 import { OG_DEFAULTS, twitterCard } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { faqSchema } from "@/lib/structuredData";
 
 // El <title> sale de la plantilla del layout ("%s | marca"); Open Graph y
 // Twitter repiten exactamente ese texto y la misma descripción. Sin `openGraph`
@@ -34,6 +35,11 @@ export default function FAQPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <BreadcrumbJsonLd items={[{ nombre: "Preguntas frecuentes", ruta: "/faq" }]} />
+      {/* La única página que muestra las 19 preguntas: el FAQPage vive aquí. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <main id="contenido" className="w-full flex-1 pt-[var(--lux-nav-h)]">
         <FAQSection titulo="Todas las preguntas frecuentes" tituloComo="h1" />
